@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دعوة خطوبة عمر وحبيبة</title>
+    <title>دعوة خطوبة عمر وحبيبة ✨</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,27 +21,35 @@
             theme: {
                 extend: {
                     colors: {
-                        ivory: '#FDFBF7',
-                        cream: '#F6F0E4',
+                        pearl: '#FFFDFB',
+                        blush: {
+                            50: '#FFF5F7',
+                            100: '#FFE4EC',
+                            200: '#FECDD9',
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        },
+                        peach: {
+                            50: '#FFF8F1',
+                            100: '#FFEDD5',
+                            300: '#FDBA74',
+                        },
                         gold: {
-                            light: '#E2C785',
-                            DEFAULT: '#C5A059',
-                            dark: '#9B7631',
+                            light: '#FDE68A',
+                            DEFAULT: '#D97706',
+                            bright: '#F59E0B',
+                            dark: '#B45309',
                         },
-                        burgundy: {
-                            light: '#7A3B46',
-                            DEFAULT: '#5C2C35',
-                            dark: '#3F1B22',
-                        },
-                        charcoal: '#2A231F',
+                        plum: '#3B232D',
                     },
                     fontFamily: {
                         amiri: ['"Amiri"', 'serif'],
                         tajawal: ['"Tajawal"', 'sans-serif'],
                     },
                     boxShadow: {
-                        'royal': '0 20px 45px -15px rgba(42, 35, 31, 0.12)',
-                        'gold-glow': '0 0 25px rgba(197, 160, 89, 0.45)',
+                        'joy': '0 20px 50px -12px rgba(244, 63, 94, 0.14)',
+                        'rose-glow': '0 0 30px rgba(251, 113, 133, 0.45)',
                     }
                 }
             }
@@ -53,14 +61,14 @@
             scroll-behavior: smooth;
         }
         body {
-            background-color: #FDFBF7;
-            color: #2A231F;
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFFDFB 45%, #FFF8F1 100%);
+            color: #3B232D;
             font-family: 'Tajawal', sans-serif;
             overflow-x: hidden;
         }
 
         /* =================================================================
-           شاشة البداية والظرف التفاعلي بختم الشمع
+           شاشة البداية والظرف التفاعلي المبهج
         ================================================================= */
         #envelope-overlay {
             transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s ease;
@@ -89,24 +97,36 @@
             transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
         }
         .envelope-container.is-open .envelope-letter {
-            transform: translateY(-65px);
+            transform: translateY(-68px);
         }
 
-        /* نبض الختم الشمعي */
-        @keyframes waxPulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 10px 25px rgba(92, 44, 53, 0.45); }
-            50% { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 14px 32px rgba(197, 160, 89, 0.6); }
+        /* نبض الختم الوردي الذهبي */
+        @keyframes roseSealPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 12px 28px rgba(225, 29, 72, 0.35); }
+            50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 16px 36px rgba(245, 158, 11, 0.5); }
         }
         .wax-seal {
-            animation: waxPulse 2.6s infinite ease-in-out;
-            background: radial-gradient(circle at 30% 30%, #7A3B46, #3F1B22);
+            animation: roseSealPulse 2.4s infinite ease-in-out;
+            background: linear-gradient(135deg, #FB7185 0%, #E11D48 60%, #BE123C 100%);
         }
 
-        /* تدرج النص الذهبي الملكي */
-        .gold-text-gradient {
-            background: linear-gradient(135deg, #9B7631 0%, #D4AF37 50%, #9B7631 100%);
+        /* تدرج النص المبهج للأسماء */
+        .joy-text-gradient {
+            background: linear-gradient(135deg, #E11D48 0%, #F59E0B 50%, #D97706 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        /* حركة نبض خفيفة للقلب */
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.18); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.12); }
+        }
+        .heart-beat {
+            display: inline-block;
+            animation: heartBeat 2s infinite ease-in-out;
         }
 
         /* حركات الظهور الناعمة */
@@ -125,65 +145,63 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #FDFBF7;
+            background: #FFF5F7;
         }
         ::-webkit-scrollbar-thumb {
-            background: #E2C785;
+            background: linear-gradient(to bottom, #FB7185, #F59E0B);
             border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #C5A059;
         }
     </style>
 </head>
-<body class="relative antialiased selection:bg-gold/25 selection:text-charcoal">
+<body class="relative antialiased selection:bg-blush-200 selection:text-plum">
 
-    <!-- خلفية الجزيئات الذهبية المتحركة -->
+    <!-- خلفية القلوب والنجوم المتطايرة المبهجة -->
     <canvas id="sparkle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- =====================================================================
-1. شاشة البداية: الظرف التفاعلي بختم الشمع (ع & ح)
+1. شاشة البداية: الظرف التفاعلي المبهج بختم (ع & ح)
     ====================================================================== -->
-    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-ivory via-cream to-ivory px-4 select-none">
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-blush-100 via-pearl to-peach-100 px-4 select-none">
         <div class="text-center mb-6 space-y-2">
-            <span class="inline-block px-4 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-dark text-xs font-bold tracking-wider">
-                دعوة خاصة لحضور حفل خطوبة
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 text-blush-600 text-xs font-bold shadow-sm">
+                <i class="fa-solid fa-sparkles text-gold-bright"></i>
+                <span>دعوة فرحة وسعادة لحضور خطوبة</span>
             </span>
-            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal">عمر &amp; حبيبة</h2>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum">عمر &amp; حبيبة</h2>
         </div>
 
         <!-- مجسم الظرف التفاعلي -->
         <div id="envelope-box" class="envelope-container relative w-full max-w-[340px] sm:max-w-[400px] h-[230px] sm:h-[260px] mx-auto my-4">
             <!-- جسم الظرف الخلفي -->
-            <div class="absolute inset-0 rounded-2xl bg-[#EAE0CE] border-2 border-gold/50 shadow-royal"></div>
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-blush-100 to-peach-100 border-2 border-blush-200 shadow-joy"></div>
 
             <!-- بطاقة الدعوة الداخلية -->
-            <div class="envelope-letter absolute inset-x-4 top-4 bottom-4 rounded-xl bg-ivory border border-gold/40 shadow-md flex flex-col items-center justify-center p-4 text-center z-10">
-                <p class="font-amiri text-gold-dark text-lg sm:text-xl font-bold">بكل الحب ندعوكم</p>
-                <p class="font-amiri text-2xl sm:text-3xl text-burgundy font-bold mt-1">عمر &amp; حبيبة</p>
-                <span class="text-[11px] text-charcoal/60 mt-2">تتشرف عائلتا العروسين بدعوتكم</span>
+            <div class="envelope-letter absolute inset-x-4 top-4 bottom-4 rounded-2xl bg-white border border-gold-light shadow-md flex flex-col items-center justify-center p-4 text-center z-10">
+                <p class="font-amiri text-gold-dark text-lg sm:text-xl font-bold">بكل الحب والبهجة ندعوكم</p>
+                <p class="font-amiri text-2xl sm:text-3xl text-blush-600 font-bold mt-1">عمر &amp; حبيبة</p>
+                <span class="text-[11px] text-plum/65 mt-2">تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحتنا</span>
             </div>
 
             <!-- الجيب الأمامي للظرف -->
-            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-[#E5D8C0] via-[#EFE5D3] to-transparent border-b-2 border-x-2 border-gold/50 z-15 pointer-events-none" style="clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%);"></div>
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-blush-200/80 via-blush-50/90 to-transparent border-b-2 border-x-2 border-blush-200 z-15 pointer-events-none" style="clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%);"></div>
 
             <!-- غطاء الظرف العلوي (Flap) -->
-            <div class="envelope-flap absolute inset-0 rounded-t-2xl bg-gradient-to-b from-[#DFD0B5] to-[#EFE5D3] border-t-2 border-gold/60 shadow-md"></div>
+            <div class="envelope-flap absolute inset-0 rounded-t-3xl bg-gradient-to-b from-peach-100 to-blush-100 border-t-2 border-blush-200 shadow-sm"></div>
 
-            <!-- الختم الشمعي الملكي -->
-            <div class="wax-seal absolute top-[54%] left-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-gold-light/80 flex flex-col items-center justify-center text-ivory z-30">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-gold-light/60 flex items-center justify-center">
-                    <span class="font-amiri text-xl sm:text-2xl font-bold text-gold-light tracking-wide">ع &amp; ح</span>
+            <!-- الختم الوردي المتوهج -->
+            <div class="wax-seal absolute top-[54%] left-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-gold-light flex flex-col items-center justify-center text-white z-30">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-white/70 flex items-center justify-center">
+                    <span class="font-amiri text-xl sm:text-2xl font-bold text-white tracking-wide">ع &amp; ح</span>
                 </div>
             </div>
         </div>
 
         <div class="mt-8 text-center space-y-3">
-            <button id="open-envelope-btn" type="button" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-dark text-ivory font-bold text-base shadow-lg hover:shadow-gold-glow border border-gold/50 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center gap-2.5 mx-auto cursor-pointer">
+            <button id="open-envelope-btn" type="button" class="px-9 py-3.5 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-gold-bright text-white font-bold text-base shadow-lg hover:shadow-rose-glow transform hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center gap-2.5 mx-auto cursor-pointer">
                 <i class="fa-solid fa-envelope-open-text text-gold-light"></i>
                 <span>افتح الدعوة</span>
             </button>
-            <p class="text-xs text-charcoal/60">اضغط على الختم الشمعي أو الزر لفتح بطاقة الدعوة</p>
+            <p class="text-xs text-plum/65 font-medium">اضغط على القلب أو الزر لفتح بطاقة الدعوة</p>
         </div>
     </div>
 
@@ -192,7 +210,7 @@
     ====================================================================== -->
     <audio id="custom-bg-audio" loop preload="auto" class="hidden"></audio>
     <div class="fixed bottom-5 left-5 z-40">
-        <button id="audio-toggle-btn" type="button" title="تشغيل / كتم الموسيقى" class="w-12 h-12 rounded-full bg-ivory/95 backdrop-blur-md border border-gold/50 text-gold-dark shadow-royal flex items-center justify-center hover:bg-gold hover:text-white transition-all duration-300 cursor-pointer">
+        <button id="audio-toggle-btn" type="button" title="تشغيل / كتم الموسيقى" class="w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-blush-200 text-blush-600 shadow-joy flex items-center justify-center hover:bg-gradient-to-r hover:from-blush-500 hover:to-gold-bright hover:text-white transition-all duration-300 cursor-pointer">
             <i id="audio-icon" class="fa-solid fa-volume-xmark text-lg"></i>
         </button>
     </div>
@@ -202,136 +220,141 @@
     ====================================================================== -->
     <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 sm:space-y-20">
 
-        <!-- البطاقة الافتتاحية (الآية القرآنية وأسماء العروسين) -->
-        <section class="fade-up relative bg-ivory/90 backdrop-blur-md rounded-3xl border border-gold/40 shadow-royal p-6 sm:p-12 lg:p-16 text-center overflow-hidden">
+        <!-- البطاقة الافتتاحية المبهجة (الآية القرآنية وأسماء العروسين) -->
+        <section class="fade-up relative bg-white/85 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-12 lg:p-16 text-center overflow-hidden">
             
-            <!-- زخارف الزوايا الذهبية -->
-            <svg class="absolute top-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <!-- إضاءات لونية ناعمة في الخلفية -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-blush-100/70 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-peach-100/80 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- زخارف الزوايا الذهبية الوردية -->
+            <svg class="absolute top-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-blush-400/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
                 <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M95 18 C68 18, 48 30, 35 50 C26 65, 20 80, 18 95" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
-                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+                <circle cx="85" cy="15" r="3" fill="#F59E0B"/>
             </svg>
-            <svg class="absolute top-3 left-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none -scale-x-100" viewBox="0 0 100 100" fill="none">
+            <svg class="absolute top-3 left-3 w-20 h-20 sm:w-28 sm:h-28 text-blush-400/45 pointer-events-none -scale-x-100" viewBox="0 0 100 100" fill="none">
                 <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M95 18 C68 18, 48 30, 35 50 C26 65, 20 80, 18 95" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
-                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+                <circle cx="85" cy="15" r="3" fill="#F59E0B"/>
             </svg>
-            <svg class="absolute bottom-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none -scale-y-100" viewBox="0 0 100 100" fill="none">
+            <svg class="absolute bottom-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-blush-400/45 pointer-events-none -scale-y-100" viewBox="0 0 100 100" fill="none">
                 <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+                <circle cx="85" cy="15" r="3" fill="#F59E0B"/>
             </svg>
-            <svg class="absolute bottom-3 left-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+            <svg class="absolute bottom-3 left-3 w-20 h-20 sm:w-28 sm:h-28 text-blush-400/45 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 100 100" fill="none">
                 <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+                <circle cx="85" cy="15" r="3" fill="#F59E0B"/>
             </svg>
 
             <!-- الآية القرآنية المباركة -->
-            <div class="max-w-2xl mx-auto mb-8">
+            <div class="relative z-10 max-w-2xl mx-auto mb-8">
                 <p class="font-amiri text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-gold-dark font-bold">
                     ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
                 </p>
                 <div class="flex items-center justify-center gap-3 mt-4">
-                    <span class="h-[1px] w-14 sm:w-24 bg-gold/50"></span>
-                    <i class="fa-solid fa-ring text-gold text-sm"></i>
-                    <span class="h-[1px] w-14 sm:w-24 bg-gold/50"></span>
+                    <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-blush-400"></span>
+                    <i class="fa-solid fa-heart text-blush-500 text-sm heart-beat"></i>
+                    <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-blush-400"></span>
                 </div>
             </div>
 
-            <span class="inline-block px-4 py-1 rounded-full bg-cream border border-gold/30 text-gold-dark font-bold text-xs sm:text-sm tracking-wide mb-4">
-                دعوة حفل خطوبة
+            <span class="relative z-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blush-50 to-peach-50 border border-blush-200 text-blush-600 font-bold text-xs sm:text-sm tracking-wide mb-4 shadow-sm">
+                <i class="fa-solid fa-ring text-gold-bright"></i>
+                <span>دعوة حفل خطوبة</span>
             </span>
 
             <!-- أسماء العروسين بخط مزخرف كبير -->
             <div class="relative my-6 sm:my-10 py-6 px-4">
-                <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-gold/30 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-                <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-dashed border-gold/40 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-blush-200/80 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-dashed border-gold-bright/50 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
 
                 <h1 class="relative z-10 font-amiri text-5xl sm:text-7xl lg:text-8xl font-bold leading-tight">
-                    <span class="block sm:inline gold-text-gradient">عمر</span>
-                    <span class="block sm:inline font-amiri italic text-3xl sm:text-5xl text-burgundy mx-2 sm:mx-5 my-1 sm:my-0">&amp;</span>
-                    <span class="block sm:inline gold-text-gradient">حبيبة</span>
+                    <span class="block sm:inline joy-text-gradient">عمر</span>
+                    <span class="block sm:inline font-amiri italic text-3xl sm:text-5xl text-blush-500 mx-2 sm:mx-5 my-1 sm:my-0">&amp;</span>
+                    <span class="block sm:inline joy-text-gradient">حبيبة</span>
                 </h1>
             </div>
 
-            <p class="text-sm sm:text-base text-charcoal/80 max-w-xl mx-auto leading-relaxed">
+            <p class="relative z-10 text-sm sm:text-base text-plum/85 max-w-xl mx-auto leading-relaxed font-medium">
                 بكل الحب والبهجة، تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحتنا وحضور حفل خطوبتنا؛ فبحضوركم تكتمل سعادتنا وتزدان ليلتنا.
             </p>
         </section>
 
-        <!-- العداد التنازلي الحي (Countdown) -->
+        <!-- العداد التنازلي الحي المبهج (Countdown) -->
         <section class="fade-up text-center space-y-6">
             <div>
-                <span class="text-xs font-bold tracking-widest text-gold-dark">العد التنازلي للفرحة</span>
-                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal mt-1">كم تبقى على لقائنا؟</h2>
+                <span class="text-xs font-bold tracking-widest text-blush-600">العد التنازلي للفرحة</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum mt-1">كم تبقى على لقائنا؟</h2>
             </div>
 
             <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
-                <div class="bg-ivory/95 rounded-2xl border border-gold/40 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
-                    <span id="cd-seconds" class="font-amiri text-3xl sm:text-5xl font-bold text-burgundy">00</span>
-                    <span class="text-xs sm:text-sm text-charcoal/70 mt-1 font-medium">ثانية</span>
+                <div class="bg-white/90 rounded-2xl border border-blush-200 shadow-joy p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-seconds" class="font-amiri text-3xl sm:text-5xl font-bold text-blush-600">00</span>
+                    <span class="text-xs sm:text-sm text-plum/70 mt-1 font-medium">ثانية</span>
                 </div>
-                <div class="bg-ivory/95 rounded-2xl border border-gold/40 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
-                    <span id="cd-minutes" class="font-amiri text-3xl sm:text-5xl font-bold text-charcoal">00</span>
-                    <span class="text-xs sm:text-sm text-charcoal/70 mt-1 font-medium">دقيقة</span>
+                <div class="bg-white/90 rounded-2xl border border-blush-200 shadow-joy p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-minutes" class="font-amiri text-3xl sm:text-5xl font-bold text-plum">00</span>
+                    <span class="text-xs sm:text-sm text-plum/70 mt-1 font-medium">دقيقة</span>
                 </div>
-                <div class="bg-ivory/95 rounded-2xl border border-gold/40 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
-                    <span id="cd-hours" class="font-amiri text-3xl sm:text-5xl font-bold text-charcoal">00</span>
-                    <span class="text-xs sm:text-sm text-charcoal/70 mt-1 font-medium">ساعة</span>
+                <div class="bg-white/90 rounded-2xl border border-blush-200 shadow-joy p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-hours" class="font-amiri text-3xl sm:text-5xl font-bold text-plum">00</span>
+                    <span class="text-xs sm:text-sm text-plum/70 mt-1 font-medium">ساعة</span>
                 </div>
-                <div class="bg-gradient-to-b from-ivory to-cream rounded-2xl border border-gold/60 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
+                <div class="bg-gradient-to-br from-blush-50 via-white to-peach-100 rounded-2xl border-2 border-gold-light shadow-joy p-3 sm:p-6 flex flex-col items-center justify-center">
                     <span id="cd-days" class="font-amiri text-3xl sm:text-5xl font-bold text-gold-dark">00</span>
-                    <span class="text-xs sm:text-sm text-charcoal/85 mt-1 font-bold">يوم</span>
+                    <span class="text-xs sm:text-sm text-plum mt-1 font-bold">يوم</span>
                 </div>
             </div>
         </section>
 
         <!-- بطاقة تفاصيل الحفل (التاريخ، الساعة، القاعة، الخريطة، التقويم) -->
-        <section class="fade-up bg-ivory/95 backdrop-blur-md rounded-3xl border border-gold/40 shadow-royal p-6 sm:p-10">
+        <section class="fade-up bg-white/90 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-10">
             <div class="text-center mb-8">
-                <span class="text-xs font-bold tracking-widest text-gold-dark">الموعد والمكان</span>
-                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal mt-1">تفاصيل حفل الخطوبة</h2>
-                <div class="w-16 h-0.5 bg-gold mx-auto mt-3 rounded-full"></div>
+                <span class="text-xs font-bold tracking-widest text-blush-600">الموعد والمكان</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum mt-1">تفاصيل حفل الخطوبة</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blush-400 to-gold-bright mx-auto mt-3 rounded-full"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- التاريخ -->
-                <div class="bg-cream/75 rounded-2xl p-6 border border-gold/30 text-center flex flex-col items-center justify-center hover:border-gold/70 transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-3.5">
+                <div class="bg-gradient-to-b from-blush-50/80 to-white rounded-2xl p-6 border border-blush-200/70 text-center flex flex-col items-center justify-center hover:border-blush-400 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center mb-3.5 shadow-sm">
                         <i class="fa-regular fa-calendar-check text-xl"></i>
                     </div>
-                    <h3 class="font-bold text-charcoal text-base mb-1">التاريخ</h3>
-                    <p id="ui-date" class="font-amiri text-xl sm:text-2xl text-burgundy font-bold">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
+                    <h3 class="font-bold text-plum text-base mb-1">التاريخ</h3>
+                    <p id="ui-date" class="font-amiri text-xl sm:text-2xl text-blush-600 font-bold">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
                 </div>
 
                 <!-- الساعة -->
-                <div class="bg-cream/75 rounded-2xl p-6 border border-gold/30 text-center flex flex-col items-center justify-center hover:border-gold/70 transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-3.5">
+                <div class="bg-gradient-to-b from-peach-50/80 to-white rounded-2xl p-6 border border-peach-300/60 text-center flex flex-col items-center justify-center hover:border-gold-bright transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-peach-100 text-gold-dark flex items-center justify-center mb-3.5 shadow-sm">
                         <i class="fa-regular fa-clock text-xl"></i>
                     </div>
-                    <h3 class="font-bold text-charcoal text-base mb-1">الساعة</h3>
-                    <p id="ui-time" class="font-amiri text-xl sm:text-2xl text-burgundy font-bold">٧:٠٠ مساءً</p>
+                    <h3 class="font-bold text-plum text-base mb-1">الساعة</h3>
+                    <p id="ui-time" class="font-amiri text-xl sm:text-2xl text-gold-dark font-bold">٧:٠٠ مساءً</p>
                 </div>
 
                 <!-- المكان -->
-                <div class="bg-cream/75 rounded-2xl p-6 border border-gold/30 text-center flex flex-col items-center justify-center hover:border-gold/70 transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-3.5">
+                <div class="bg-gradient-to-b from-blush-50/80 to-white rounded-2xl p-6 border border-blush-200/70 text-center flex flex-col items-center justify-center hover:border-blush-400 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center mb-3.5 shadow-sm">
                         <i class="fa-solid fa-location-dot text-xl"></i>
                     </div>
-                    <h3 class="font-bold text-charcoal text-base mb-1">المكان</h3>
-                    <p id="ui-venue" class="font-amiri text-xl sm:text-2xl text-burgundy font-bold">قاعة اللؤلؤة الملكية - القاهرة</p>
-                    <p id="ui-address" class="text-xs sm:text-sm text-charcoal/75 mt-1.5">شارع النيل، بجوار فندق فورسيزونز</p>
+                    <h3 class="font-bold text-plum text-base mb-1">المكان</h3>
+                    <p id="ui-venue" class="font-amiri text-xl sm:text-2xl text-blush-600 font-bold">قاعة اللؤلؤة الملكية - القاهرة</p>
+                    <p id="ui-address" class="text-xs sm:text-sm text-plum/75 mt-1.5">شارع النيل، بجوار فندق فورسيزونز</p>
                 </div>
             </div>
 
             <!-- أزرار الخريطة وإضافة للتقويم -->
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a id="ui-map-link" href="https://maps.google.com/?q=Cairo,Egypt" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white font-bold shadow-md hover:shadow-gold-glow transform hover:-translate-y-0.5 transition-all duration-300">
+                <a id="ui-map-link" href="https://maps.google.com/?q=Cairo,Egypt" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-gold-bright text-white font-bold shadow-md hover:shadow-rose-glow transform hover:-translate-y-0.5 transition-all duration-300">
                     <i class="fa-solid fa-map-location-dot"></i>
                     <span>الموقع على الخريطة</span>
                 </a>
 
-                <button id="add-calendar-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-cream hover:bg-gold/15 text-charcoal border border-gold/50 font-bold shadow-sm transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
-                    <i class="fa-regular fa-calendar-plus text-gold-dark"></i>
+                <button id="add-calendar-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-blush-50 hover:bg-blush-100 text-plum border border-blush-200 font-bold shadow-sm transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
+                    <i class="fa-regular fa-calendar-plus text-blush-600"></i>
                     <span>إضافة للتقويم</span>
                 </button>
             </div>
@@ -341,31 +364,31 @@
 3. قسم تأكيد الحضور وحائط التهاني (RSVP & Guestbook)
         ====================================================================== -->
         <section class="fade-up space-y-10">
-            <div class="bg-ivory/95 backdrop-blur-md rounded-3xl border border-gold/40 shadow-royal p-6 sm:p-10">
+            <div class="bg-white/90 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-10">
                 <div class="text-center mb-8">
-                    <span class="text-xs font-bold tracking-widest text-gold-dark">يسعدنا تشريفكم</span>
-                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal mt-1">تأكيد الحضور وحائط التهاني</h2>
-                    <p class="text-sm text-charcoal/70 mt-2">اتركوا لنا كلمة طيبة تبقى ذكرى جميلة في قلوبنا</p>
+                    <span class="text-xs font-bold tracking-widest text-blush-600">يسعدنا تشريفكم</span>
+                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum mt-1">تأكيد الحضور وحائط التهاني</h2>
+                    <p class="text-sm text-plum/70 mt-2">اتركوا لنا كلمة طيبة تبقى ذكرى جميلة في قلوبنا</p>
                 </div>
 
                 <form id="rsvp-form" class="max-w-xl mx-auto space-y-5">
                     <div>
-                        <label for="guest-name" class="block text-sm font-bold text-charcoal mb-1.5">اسم الضيف الكريم *</label>
-                        <input type="text" id="guest-name" required maxlength="60" placeholder="مثال: أحمد محمود والعائلة" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                        <label for="guest-name" class="block text-sm font-bold text-plum mb-1.5">اسم الضيف الكريم *</label>
+                        <input type="text" id="guest-name" required maxlength="60" placeholder="مثال: أحمد محمود والعائلة" class="w-full px-4 py-3 rounded-xl bg-blush-50/50 border border-blush-200 text-plum placeholder-plum/40 focus:outline-none focus:border-blush-500 focus:ring-2 focus:ring-blush-200 transition-all">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="guest-status" class="block text-sm font-bold text-charcoal mb-1.5">حالة الحضور</label>
-                            <select id="guest-status" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                            <label for="guest-status" class="block text-sm font-bold text-plum mb-1.5">حالة الحضور</label>
+                            <select id="guest-status" class="w-full px-4 py-3 rounded-xl bg-blush-50/50 border border-blush-200 text-plum focus:outline-none focus:border-blush-500 focus:ring-2 focus:ring-blush-200 transition-all">
                                 <option value="attending">سأحضر بكل سرور ✨</option>
                                 <option value="declining">أعتذر عن الحضور 💐</option>
                             </select>
                         </div>
 
                         <div id="companions-field">
-                            <label for="guest-count" class="block text-sm font-bold text-charcoal mb-1.5">عدد الحضور (شامل المرافقين)</label>
-                            <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                            <label for="guest-count" class="block text-sm font-bold text-plum mb-1.5">عدد الحضور (شامل المرافقين)</label>
+                            <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-blush-50/50 border border-blush-200 text-plum focus:outline-none focus:border-blush-500 focus:ring-2 focus:ring-blush-200 transition-all">
                                 <option value="1">فرد واحد (١)</option>
                                 <option value="2" selected>فردان (٢)</option>
                                 <option value="3">٣ أفراد</option>
@@ -377,11 +400,11 @@
                     </div>
 
                     <div>
-                        <label for="guest-message" class="block text-sm font-bold text-charcoal mb-1.5">رسالة تهنئة للعروسين *</label>
-                        <textarea id="guest-message" rows="3" required maxlength="350" placeholder="اكتب تهنئتك لعمر وحبيبة هنا..." class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"></textarea>
+                        <label for="guest-message" class="block text-sm font-bold text-plum mb-1.5">رسالة تهنئة للعروسين *</label>
+                        <textarea id="guest-message" rows="3" required maxlength="350" placeholder="اكتب تهنئتك لعمر وحبيبة هنا..." class="w-full px-4 py-3 rounded-xl bg-blush-50/50 border border-blush-200 text-plum placeholder-plum/40 focus:outline-none focus:border-blush-500 focus:ring-2 focus:ring-blush-200 transition-all resize-none"></textarea>
                     </div>
 
-                    <button type="submit" id="submit-rsvp-btn" class="w-full py-3.5 px-6 rounded-xl bg-burgundy hover:bg-burgundy-dark text-ivory font-bold text-base shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="submit" id="submit-rsvp-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-500 text-white font-bold text-base shadow-md hover:shadow-rose-glow transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-paper-plane text-gold-light"></i>
                         <span>إرسال التهنئة وتأكيد الحضور</span>
                     </button>
@@ -396,9 +419,9 @@
 
             <!-- حائط التهاني -->
             <div class="space-y-5">
-                <div class="flex items-center justify-between px-2">
-                    <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-charcoal flex items-center gap-2">
-                        <i class="fa-solid fa-heart text-gold"></i>
+                <div class="flex items-center justify-between px-2 flex-wrap gap-2">
+                    <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-plum flex items-center gap-2">
+                        <i class="fa-solid fa-heart text-blush-500 heart-beat"></i>
                         <span>حائط التهاني</span>
                     </h3>
                     <div class="flex items-center gap-2">
@@ -406,7 +429,7 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                             متصل سحابياً
                         </span>
-                        <span id="wishes-count-badge" class="text-xs sm:text-sm bg-gold/15 text-gold-dark px-3.5 py-1 rounded-full font-bold">0 تهنئة</span>
+                        <span id="wishes-count-badge" class="text-xs sm:text-sm bg-blush-100 text-blush-600 px-3.5 py-1 rounded-full font-bold">0 تهنئة</span>
                     </div>
                 </div>
 
@@ -417,11 +440,11 @@
         </section>
 
         <!-- التذييل وزر لوحة تحكم العروسين -->
-        <footer class="text-center pt-8 pb-14 border-t border-gold/25 space-y-3">
-            <p class="font-amiri text-2xl text-gold-dark font-bold">عمر &amp; حبيبة</p>
-            <p class="text-xs text-charcoal/60">مع أطيب الأمنيات بليلة لا تُنسى</p>
+        <footer class="text-center pt-8 pb-14 border-t border-blush-200/60 space-y-3">
+            <p class="font-amiri text-2xl joy-text-gradient font-bold">عمر &amp; حبيبة</p>
+            <p class="text-xs text-plum/65">مع أطيب الأمنيات بليلة مليئة بالحب والبهجة</p>
             <div class="pt-3">
-                <button id="open-admin-btn" type="button" class="inline-flex items-center gap-2 text-xs text-charcoal/55 hover:text-gold-dark bg-cream/80 hover:bg-gold/15 border border-gold/30 px-4 py-2 rounded-full transition-all cursor-pointer">
+                <button id="open-admin-btn" type="button" class="inline-flex items-center gap-2 text-xs text-plum/60 hover:text-blush-600 bg-white/90 hover:bg-blush-50 border border-blush-200 px-4 py-2 rounded-full transition-all cursor-pointer shadow-sm">
                     <i class="fa-solid fa-lock text-[11px]"></i>
                     <span>لوحة تحكم العروسين</span>
                 </button>
@@ -432,38 +455,38 @@
     <!-- =====================================================================
 4. لوحة تحكم العروسين الشاملة (Modal)
     ====================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/65 backdrop-blur-sm p-4">
-        <div class="bg-ivory rounded-3xl border border-gold/50 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/60 backdrop-blur-sm p-4">
+        <div class="bg-pearl rounded-3xl border border-blush-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
             
             <!-- رأس النافذة -->
-            <div class="px-6 py-4 bg-cream border-b border-gold/35 flex items-center justify-between">
+            <div class="px-6 py-4 bg-gradient-to-r from-blush-50 to-peach-50 border-b border-blush-200 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-burgundy text-gold-light flex items-center justify-center shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-500 to-gold-bright text-white flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-crown"></i>
                     </div>
                     <div>
-                        <h3 class="font-amiri text-xl sm:text-2xl font-bold text-charcoal">لوحة تحكم العروسين</h3>
-                        <p class="text-[11px] text-charcoal/65">تعديل بيانات الحفل والصوت وإدارة الحضور ومشاركة الرابط</p>
+                        <h3 class="font-amiri text-xl sm:text-2xl font-bold text-plum">لوحة تحكم العروسين</h3>
+                        <p class="text-[11px] text-plum/65">تعديل بيانات الحفل والصوت وإدارة الحضور ومشاركة الرابط</p>
                     </div>
                 </div>
-                <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-full bg-ivory text-charcoal/70 hover:text-charcoal hover:bg-gold/15 flex items-center justify-center transition-colors cursor-pointer">
+                <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-full bg-white text-plum/70 hover:text-blush-600 hover:bg-blush-100 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- شاشة إدخال الرقم السري -->
             <div id="admin-login-screen" class="p-8 text-center space-y-5">
-                <div class="w-16 h-16 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mx-auto text-2xl">
+                <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center mx-auto text-2xl">
                     <i class="fa-solid fa-key"></i>
                 </div>
                 <div>
-                    <h4 class="font-bold text-charcoal text-lg">أدخل الرقم السري للعروسين</h4>
-                    <p class="text-xs text-charcoal/65 mt-1">الرقم السري الافتراضي هو: <span class="font-bold text-burgundy">2026</span></p>
+                    <h4 class="font-bold text-plum text-lg">أدخل الرقم السري للعروسين</h4>
+                    <p class="text-xs text-plum/65 mt-1">الرقم السري الافتراضي هو: <span class="font-bold text-blush-600">2026</span></p>
                 </div>
                 <form id="admin-pin-form" class="max-w-xs mx-auto space-y-3">
-                    <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-3 rounded-xl bg-cream border border-gold/45 focus:outline-none focus:border-gold">
+                    <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-3 rounded-xl bg-blush-50 border border-blush-200 focus:outline-none focus:border-blush-500">
                     <p id="admin-pin-error" class="hidden text-xs text-red-600 font-bold">الرقم السري غير صحيح، حاول مرة أخرى</p>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm transition-colors cursor-pointer">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blush-500 to-blush-600 text-white font-bold text-sm transition-colors cursor-pointer">
                         دخول
                     </button>
                 </form>
@@ -473,12 +496,12 @@
             <div id="admin-dashboard-screen" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
                 
                 <!-- أزرار التبويبات -->
-                <div class="flex bg-cream p-1.5 rounded-2xl border border-gold/35 gap-1">
-                    <button type="button" id="tab-btn-settings" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-burgundy text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                <div class="flex bg-blush-50 p-1.5 rounded-2xl border border-blush-200 gap-1">
+                    <button type="button" id="tab-btn-settings" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i>
                         <span>تعديل بيانات الحفل والصوت</span>
                     </button>
-                    <button type="button" id="tab-btn-guests" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal/70 hover:text-charcoal transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                    <button type="button" id="tab-btn-guests" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-users"></i>
                         <span>إدارة الحضور والتهاني (<span id="admin-tab-count">0</span>)</span>
                     </button>
@@ -489,61 +512,61 @@
                     <form id="admin-settings-form" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="input-datetime" class="block text-xs font-bold text-charcoal mb-1">تاريخ ووقت الحفل (للعد التنازلي والتقويم) *</label>
-                                <input type="datetime-local" id="input-datetime" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm focus:outline-none focus:border-gold">
+                                <label for="input-datetime" class="block text-xs font-bold text-plum mb-1">تاريخ ووقت الحفل (للعد التنازلي والتقويم) *</label>
+                                <input type="datetime-local" id="input-datetime" required class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
                             </div>
                             <div>
-                                <label for="input-venue" class="block text-xs font-bold text-charcoal mb-1">اسم القاعة *</label>
-                                <input type="text" id="input-venue" required placeholder="مثال: قاعة اللؤلؤة الملكية" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm focus:outline-none focus:border-gold">
+                                <label for="input-venue" class="block text-xs font-bold text-plum mb-1">اسم القاعة *</label>
+                                <input type="text" id="input-venue" required placeholder="مثال: قاعة اللؤلؤة الملكية" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
                             </div>
                         </div>
 
                         <div>
-                            <label for="input-address" class="block text-xs font-bold text-charcoal mb-1">العنوان التفصيلي *</label>
-                            <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm focus:outline-none focus:border-gold">
+                            <label for="input-address" class="block text-xs font-bold text-plum mb-1">العنوان التفصيلي *</label>
+                            <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="sm:col-span-2">
-                                <label for="input-maps" class="block text-xs font-bold text-charcoal mb-1">رابط خرائط جوجل (Google Maps) *</label>
-                                <input type="url" id="input-maps" required placeholder="https://maps.google.com/..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm text-left focus:outline-none focus:border-gold">
+                                <label for="input-maps" class="block text-xs font-bold text-plum mb-1">رابط خرائط جوجل (Google Maps) *</label>
+                                <input type="url" id="input-maps" required placeholder="https://maps.google.com/..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm text-left focus:outline-none focus:border-blush-500">
                             </div>
                             <div>
-                                <label for="input-pin" class="block text-xs font-bold text-charcoal mb-1">الرقم السري للوحة</label>
-                                <input type="text" id="input-pin" maxlength="10" placeholder="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm text-center font-bold focus:outline-none focus:border-gold">
+                                <label for="input-pin" class="block text-xs font-bold text-plum mb-1">الرقم السري للوحة</label>
+                                <input type="text" id="input-pin" maxlength="10" placeholder="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm text-center font-bold focus:outline-none focus:border-blush-500">
                             </div>
                         </div>
 
                         <!-- قسم إعدادات الصوت والموسيقى -->
-                        <div class="p-4 rounded-2xl bg-cream/70 border border-gold/35 space-y-3">
+                        <div class="p-4 rounded-2xl bg-blush-50/70 border border-blush-200 space-y-3">
                             <div class="flex items-center justify-between flex-wrap gap-2">
-                                <span class="text-xs font-bold text-charcoal flex items-center gap-1.5">
-                                    <i class="fa-solid fa-music text-gold-dark"></i>
+                                <span class="text-xs font-bold text-plum flex items-center gap-1.5">
+                                    <i class="fa-solid fa-music text-blush-600"></i>
                                     <span>إعدادات الصوت والموسيقى</span>
                                 </span>
-                                <span id="audio-mode-badge" class="text-[11px] bg-gold/15 text-gold-dark px-2.5 py-0.5 rounded-full font-bold">
+                                <span id="audio-mode-badge" class="text-[11px] bg-white text-blush-600 border border-blush-200 px-2.5 py-0.5 rounded-full font-bold">
                                     الوضع الحالي: البيانو الافتراضي
                                 </span>
                             </div>
 
                             <div>
-                                <label for="input-audio-url" class="block text-[11px] font-bold text-charcoal/80 mb-1">رابط ملف صوتي مباشر (MP3 / WAV / OGG) - يُحفظ سحابياً للجميع</label>
-                                <input type="url" id="input-audio-url" placeholder="https://example.com/song.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-gold/40 text-charcoal text-xs text-left focus:outline-none focus:border-gold">
+                                <label for="input-audio-url" class="block text-[11px] font-bold text-plum/80 mb-1">رابط ملف صوتي مباشر (MP3 / WAV / OGG) - يُحفظ سحابياً للجميع</label>
+                                <input type="url" id="input-audio-url" placeholder="https://example.com/song.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2 pt-1">
-                                <label for="input-audio-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ivory hover:bg-gold/15 text-charcoal border border-gold/45 text-xs font-bold cursor-pointer transition-colors">
-                                    <i class="fa-solid fa-folder-open text-gold-dark"></i>
+                                <label for="input-audio-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-blush-100 text-plum border border-blush-200 text-xs font-bold cursor-pointer transition-colors">
+                                    <i class="fa-solid fa-folder-open text-blush-600"></i>
                                     <span>اختيار ملف صوتي من الجهاز</span>
                                 </label>
                                 <input type="file" id="input-audio-file" accept="audio/*" class="hidden">
 
-                                <button type="button" id="test-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-bold transition-colors cursor-pointer">
+                                <button type="button" id="test-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blush-600 hover:bg-blush-500 text-white text-xs font-bold transition-colors cursor-pointer">
                                     <i class="fa-solid fa-play"></i>
                                     <span>تجربة الصوت الآن</span>
                                 </button>
 
-                                <button type="button" id="reset-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cream hover:bg-gold/20 text-charcoal/80 border border-gold/35 text-xs font-bold transition-colors cursor-pointer">
+                                <button type="button" id="reset-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-peach-100 text-plum/80 border border-blush-200 text-xs font-bold transition-colors cursor-pointer">
                                     <i class="fa-solid fa-rotate-left text-gold-dark"></i>
                                     <span>استعادة موسيقى البيانو الافتراضية</span>
                                 </button>
@@ -555,7 +578,7 @@
                             <i class="fa-solid fa-circle-check ml-1"></i> تم حفظ التعديلات سحابياً وتحديث صفحة الدعوة للجميع!
                         </div>
 
-                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white font-bold text-sm shadow-md hover:shadow-gold-glow transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-blush-500 via-blush-600 to-gold-bright text-white font-bold text-sm shadow-md hover:shadow-rose-glow transition-all cursor-pointer flex items-center justify-center gap-2">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                             <span>حفظ التعديلات ونشرها للجميع</span>
                         </button>
@@ -571,28 +594,28 @@
                             <span id="stat-confirmed-people" class="font-amiri text-3xl font-bold text-emerald-700 mt-1 block">0</span>
                             <span class="text-[10px] text-emerald-600">شامل المرافقين</span>
                         </div>
-                        <div class="bg-cream border border-gold/35 rounded-2xl p-3.5 text-center">
-                            <span class="text-xs text-charcoal/80 font-bold block">المؤكدون</span>
+                        <div class="bg-peach-50 border border-peach-300/60 rounded-2xl p-3.5 text-center">
+                            <span class="text-xs text-plum/80 font-bold block">المؤكدون</span>
                             <span id="stat-confirmed-docs" class="font-amiri text-3xl font-bold text-gold-dark mt-1 block">0</span>
-                            <span class="text-[10px] text-charcoal/60">دعوة</span>
+                            <span class="text-[10px] text-plum/60">دعوة</span>
                         </div>
-                        <div class="bg-red-50/70 border border-red-200 rounded-2xl p-3.5 text-center">
-                            <span class="text-xs text-burgundy font-bold block">المعتذرون</span>
-                            <span id="stat-declined-docs" class="font-amiri text-3xl font-bold text-burgundy mt-1 block">0</span>
-                            <span class="text-[10px] text-burgundy/70">دعوة</span>
+                        <div class="bg-blush-50 border border-blush-200 rounded-2xl p-3.5 text-center">
+                            <span class="text-xs text-blush-600 font-bold block">المعتذرون</span>
+                            <span id="stat-declined-docs" class="font-amiri text-3xl font-bold text-blush-600 mt-1 block">0</span>
+                            <span class="text-[10px] text-blush-500">دعوة</span>
                         </div>
                     </div>
 
                     <!-- قائمة الأسماء وزر النسخ -->
                     <div class="space-y-3">
                         <div class="flex items-center justify-between flex-wrap gap-2">
-                            <h5 class="font-bold text-charcoal text-sm">قائمة المدعوين والتهاني</h5>
+                            <h5 class="font-bold text-plum text-sm">قائمة المدعوين والتهاني</h5>
                             <div class="flex items-center gap-2">
-                                <button id="refresh-guests-btn" type="button" class="text-xs bg-cream hover:bg-gold/15 text-charcoal border border-gold/40 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1">
-                                    <i class="fa-solid fa-rotate text-gold-dark"></i>
+                                <button id="refresh-guests-btn" type="button" class="text-xs bg-white hover:bg-blush-50 text-plum border border-blush-200 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate text-blush-600"></i>
                                     <span>تحديث</span>
                                 </button>
-                                <button id="copy-guests-btn" type="button" class="text-xs bg-gold/15 hover:bg-gold/25 text-gold-dark font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
+                                <button id="copy-guests-btn" type="button" class="text-xs bg-blush-100 hover:bg-blush-200 text-blush-600 font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
                                     <i class="fa-solid fa-copy"></i>
                                     <span>نسخ قائمة الحضور</span>
                                 </button>
@@ -609,21 +632,21 @@
                 </div>
 
                 <!-- قسم نسخ رابط الموقع للمشاركة -->
-                <div class="pt-4 border-t border-gold/30 space-y-2.5">
+                <div class="pt-4 border-t border-blush-200 space-y-2.5">
                     <div class="flex items-center justify-between flex-wrap gap-2">
-                        <span class="text-xs font-bold text-charcoal flex items-center gap-1.5">
-                            <i class="fa-solid fa-link text-gold-dark"></i>
+                        <span class="text-xs font-bold text-plum flex items-center gap-1.5">
+                            <i class="fa-solid fa-link text-blush-600"></i>
                             <span>رابط الدعوة للمشاركة مع المدعوين</span>
                         </span>
-                        <button id="generate-share-link-btn" type="button" class="text-xs bg-burgundy hover:bg-burgundy-dark text-white font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
+                        <button id="generate-share-link-btn" type="button" class="text-xs bg-blush-600 hover:bg-blush-500 text-white font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
                             <i class="fa-solid fa-share-nodes"></i>
                             <span>نسخ رابط الدعوة</span>
                         </button>
                     </div>
-                    <p class="text-[11px] text-charcoal/65 leading-relaxed">
+                    <p class="text-[11px] text-plum/65 leading-relaxed">
                         جميع التعديلات التي تحفظها من اللوحة تُخزَّن في قاعدة البيانات السحابية وتظهر تلقائياً لكل من يفتح رابط موقعك.
                     </p>
-                    <input type="text" id="share-link-output" readonly dir="ltr" placeholder="اضغط على الزر لنسخ الرابط..." class="w-full px-3 py-2 rounded-xl bg-cream border border-gold/35 text-xs text-charcoal/80 text-left focus:outline-none">
+                    <input type="text" id="share-link-output" readonly dir="ltr" placeholder="اضغط على الزر لنسخ الرابط..." class="w-full px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-xs text-plum/80 text-left focus:outline-none">
                     <p id="share-link-copied-msg" class="hidden text-xs text-emerald-700 font-bold text-center">
                         <i class="fa-solid fa-check ml-1"></i> تم نسخ الرابط إلى الحافظة بنجاح!
                     </p>
@@ -680,9 +703,7 @@
                             syncSettingsToUI();
                         }
                     }
-                } catch (e) {
-                    console.warn('تعذر جلب الإعدادات من السحابة:', e);
-                }
+                } catch (e) {}
             }
 
             async function pushCloudSettings() {
@@ -695,7 +716,6 @@
                     });
                     return res.ok;
                 } catch (e) {
-                    console.warn('تعذر رفع الإعدادات للسحابة:', e);
                     return false;
                 }
             }
@@ -723,9 +743,7 @@
                         renderWishesWall();
                         if (isAdminAuthenticated) renderAdminGuests();
                     }
-                } catch (e) {
-                    console.warn('تعذر جلب التهاني من السحابة:', e);
-                }
+                } catch (e) {}
             }
 
             async function pushNewWishToCloud(wishObj) {
@@ -740,9 +758,7 @@
                         const result = await res.json();
                         return result.name;
                     }
-                } catch (e) {
-                    console.warn('تعذر إرسال التهنئة للسحابة:', e);
-                }
+                } catch (e) {}
                 return null;
             }
 
@@ -752,9 +768,7 @@
                     await fetch(`${FIREBASE_DB_URL}/wishes/${encodeURIComponent(wishId)}.json`, {
                         method: 'DELETE'
                     });
-                } catch (e) {
-                    console.warn('تعذر حذف التهنئة من السحابة:', e);
-                }
+                } catch (e) {}
             }
 
             /* -----------------------------------------------------------------
@@ -869,13 +883,11 @@
 
                     updateAudioModeIndicator();
                     updateCountdown();
-                } catch (e) {
-                    console.warn('خطأ أثناء تحديث الواجهة:', e);
-                }
+                } catch (e) {}
             }
 
             /* -----------------------------------------------------------------
-4. محرك الصوت المزدوج (HTML5 Audio + Web Audio API Piano Fallback)
+4. محرك الصوت المزدوج
             ----------------------------------------------------------------- */
             const customBgAudio = document.getElementById('custom-bg-audio');
             const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -1149,8 +1161,8 @@
 
                     if (wishesList.length === 0) {
                         wallEl.innerHTML = `
-                            <div class="col-span-full bg-ivory/85 rounded-2xl border border-gold/30 p-8 text-center text-charcoal/65">
-                                <i class="fa-regular fa-heart text-gold text-2xl mb-2 block"></i>
+                            <div class="col-span-full bg-white/85 rounded-2xl border border-blush-200 p-8 text-center text-plum/65">
+                                <i class="fa-regular fa-heart text-blush-500 text-2xl mb-2 block"></i>
                                 <p class="font-bold">كونوا أول من يترك تهنئة جميلة لعمر وحبيبة!</p>
                             </div>
                         `;
@@ -1158,22 +1170,22 @@
                     }
 
                     wallEl.innerHTML = wishesList.map(item => `
-                        <div class="bg-ivory/95 rounded-2xl border border-gold/35 p-5 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="bg-white/95 rounded-2xl border border-blush-200/80 p-5 shadow-sm hover:shadow-joy transition-shadow">
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-10 h-10 rounded-full bg-cream border border-gold/45 flex items-center justify-center text-burgundy font-amiri font-bold text-lg shrink-0">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-100 to-peach-100 border border-blush-200 flex items-center justify-center text-blush-600 font-amiri font-bold text-lg shrink-0">
                                         ${escapeHTML((item.name || 'ض').charAt(0))}
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-charcoal text-sm">${escapeHTML(item.name)}</h4>
-                                        <span class="text-[11px] text-charcoal/50">${escapeHTML(item.createdAt || 'الآن')}</span>
+                                        <h4 class="font-bold text-plum text-sm">${escapeHTML(item.name)}</h4>
+                                        <span class="text-[11px] text-plum/50">${escapeHTML(item.createdAt || 'الآن')}</span>
                                     </div>
                                 </div>
                                 <span class="text-[11px] px-2.5 py-1 rounded-full font-bold shrink-0 ${item.status === 'attending' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
                                     ${item.status === 'attending' ? `سيحضر (${item.count || 1})` : 'معتذر'}
                                 </span>
                             </div>
-                            <p class="text-sm text-charcoal/85 leading-relaxed">
+                            <p class="text-sm text-plum/85 leading-relaxed">
                                 "${escapeHTML(item.message)}"
                             </p>
                         </div>
@@ -1244,9 +1256,7 @@
                             thankYouToast.classList.remove('hidden');
                             setTimeout(() => thankYouToast.classList.add('hidden'), 5000);
                         }
-                    } catch (err) {
-                        console.warn('خطأ أثناء إرسال التهنئة:', err);
-                    } finally {
+                    } catch (err) {} finally {
                         if (submitRsvpBtn) {
                             submitRsvpBtn.disabled = false;
                             submitRsvpBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-gold-light"></i><span>إرسال التهنئة وتأكيد الحضور</span>';
@@ -1275,13 +1285,13 @@
             function switchAdminTab(tab) {
                 if (!tabBtnSettings || !tabBtnGuests || !tabPanelSettings || !tabPanelGuests) return;
                 if (tab === 'settings') {
-                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-burgundy text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
-                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal/70 hover:text-charcoal transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5';
                     tabPanelSettings.classList.remove('hidden');
                     tabPanelGuests.classList.add('hidden');
                 } else {
-                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-burgundy text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
-                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal/70 hover:text-charcoal transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5';
                     tabPanelGuests.classList.remove('hidden');
                     tabPanelSettings.classList.add('hidden');
                     fetchCloudWishes();
@@ -1338,7 +1348,6 @@
                 });
             }
 
-            // حفظ تعديلات بيانات الحفل والصوت سحابياً
             const adminSettingsForm = document.getElementById('admin-settings-form');
             const settingsSavedAlert = document.getElementById('settings-saved-alert');
 
@@ -1370,7 +1379,6 @@
                 });
             }
 
-            // اختيار ملف صوتي محلي من الجهاز
             const inputAudioFile = document.getElementById('input-audio-file');
             const audioFileStatus = document.getElementById('audio-file-status');
 
@@ -1456,20 +1464,20 @@
                     if (!listContainer) return;
 
                     if (wishesList.length === 0) {
-                        listContainer.innerHTML = `<p class="text-center text-xs text-charcoal/50 py-6">لا توجد ردود مسجلة حالياً.</p>`;
+                        listContainer.innerHTML = `<p class="text-center text-xs text-plum/50 py-6">لا توجد ردود مسجلة حالياً.</p>`;
                         return;
                     }
 
                     listContainer.innerHTML = wishesList.map(w => `
-                        <div class="bg-cream/85 border border-gold/30 rounded-xl p-3.5 flex items-start justify-between gap-3">
+                        <div class="bg-white border border-blush-200 rounded-xl p-3.5 flex items-start justify-between gap-3">
                             <div class="space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-bold text-sm text-charcoal">${escapeHTML(w.name)}</span>
+                                    <span class="font-bold text-sm text-plum">${escapeHTML(w.name)}</span>
                                     <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${w.status === 'attending' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
                                         ${w.status === 'attending' ? `حاضر (${w.count || 1} أفراد)` : 'معتذر'}
                                     </span>
                                 </div>
-                                <p class="text-xs text-charcoal/80">${escapeHTML(w.message)}</p>
+                                <p class="text-xs text-plum/80">${escapeHTML(w.message)}</p>
                             </div>
                             <button type="button" data-id="${w.id}" title="حذف الرسالة" class="delete-wish-btn w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
                                 <i class="fa-solid fa-trash-can text-xs pointer-events-none"></i>
@@ -1543,7 +1551,7 @@
             }
 
             /* -----------------------------------------------------------------
-10. حركات الظهور عند التمرير وخلفية الجزيئات الذهبية
+10. حركات الظهور وخلفية القلوب والنجوم المبهجة
             ----------------------------------------------------------------- */
             function revealVisibleElements() {
                 try {
@@ -1562,7 +1570,8 @@
                 const canvas = document.getElementById('sparkle-canvas');
                 if (canvas) {
                     const ctx = canvas.getContext('2d');
-                    let sparkles = [];
+                    let particles = [];
+                    const palette = ['#FB7185', '#F43F5E', '#F59E0B', '#FBBF24', '#FDA4AF'];
 
                     function resizeSparkleCanvas() {
                         canvas.width = window.innerWidth;
@@ -1571,41 +1580,60 @@
                     window.addEventListener('resize', resizeSparkleCanvas);
                     resizeSparkleCanvas();
 
-                    class Sparkle {
+                    class JoyParticle {
                         constructor() { this.reset(true); }
                         reset(init = false) {
                             this.x = Math.random() * canvas.width;
-                            this.y = init ? Math.random() * canvas.height : -15;
-                            this.radius = Math.random() * 2.8 + 1.2;
-                            this.speedY = Math.random() * 0.5 + 0.2;
-                            this.speedX = (Math.random() - 0.5) * 0.4;
-                            this.alpha = Math.random() * 0.5 + 0.2;
+                            this.y = init ? Math.random() * canvas.height : -20;
+                            this.size = Math.random() * 6 + 4;
+                            this.speedY = Math.random() * 0.65 + 0.25;
+                            this.speedX = (Math.random() - 0.5) * 0.55;
+                            this.alpha = Math.random() * 0.45 + 0.15;
+                            this.color = palette[Math.floor(Math.random() * palette.length)];
+                            this.isHeart = Math.random() > 0.45;
+                            this.wobble = Math.random() * Math.PI * 2;
                         }
                         update() {
                             this.y += this.speedY;
-                            this.x += this.speedX;
-                            if (this.y > canvas.height + 15) this.reset();
+                            this.wobble += 0.02;
+                            this.x += this.speedX + Math.sin(this.wobble) * 0.25;
+                            if (this.y > canvas.height + 20) this.reset();
+                        }
+                        drawHeart(x, y, size) {
+                            ctx.beginPath();
+                            const topCurveHeight = size * 0.3;
+                            ctx.moveTo(x, y + topCurveHeight);
+                            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+                            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
+                            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+                            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+                            ctx.closePath();
+                            ctx.fill();
                         }
                         draw() {
                             ctx.save();
                             ctx.globalAlpha = this.alpha;
-                            ctx.fillStyle = '#C5A059';
-                            ctx.beginPath();
-                            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                            ctx.fill();
+                            ctx.fillStyle = this.color;
+                            if (this.isHeart) {
+                                this.drawHeart(this.x, this.y, this.size);
+                            } else {
+                                ctx.beginPath();
+                                ctx.arc(this.x, this.y, this.size * 0.35, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
                             ctx.restore();
                         }
                     }
 
-                    const count = window.innerWidth < 640 ? 25 : 45;
-                    for (let i = 0; i < count; i++) sparkles.push(new Sparkle());
+                    const count = window.innerWidth < 640 ? 24 : 42;
+                    for (let i = 0; i < count; i++) particles.push(new JoyParticle());
 
-                    function animateSparkles() {
+                    function animateParticles() {
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
-                        sparkles.forEach(s => { s.update(); s.draw(); });
-                        requestAnimationFrame(animateSparkles);
+                        particles.forEach(p => { p.update(); p.draw(); });
+                        requestAnimationFrame(animateParticles);
                     }
-                    animateSparkles();
+                    animateParticles();
                 }
             } catch (e) {}
 
