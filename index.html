@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة خطوبة عمر وحبيبة</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Arabic Google Fonts: Amiri & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDFBF7',
+                        cream: '#F6F0E4',
+                        gold: {
+                            light: '#E2C785',
+                            DEFAULT: '#C5A059',
+                            dark: '#9B7631',
+                        },
+                        burgundy: {
+                            light: '#7A3B46',
+                            DEFAULT: '#5C2C35',
+                            dark: '#3F1B22',
+                        },
+                        charcoal: '#2A231F',
+                    },
+                    fontFamily: {
+                        amiri: ['"Amiri"', 'serif'],
+                        tajawal: ['"Tajawal"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'royal': '0 20px 45px -15px rgba(42, 35, 31, 0.12)',
+                        'gold-glow': '0 0 25px rgba(197, 160, 89, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FDFBF7;
+            color: #2A231F;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =================================================================
+           شاشة البداية والظرف التفاعلي بختم الشمع
+        ================================================================= */
+        #envelope-overlay {
+            transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s ease;
+        }
+        #envelope-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-container {
+            perspective: 1200px;
+            cursor: pointer;
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            clip-path: polygon(0 0, 100% 0, 50% 58%);
+            z-index: 20;
+        }
+        .envelope-container.is-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .envelope-letter {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+        }
+        .envelope-container.is-open .envelope-letter {
+            transform: translateY(-65px);
+        }
+
+        /* نبض الختم الشمعي */
+        @keyframes waxPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 10px 25px rgba(92, 44, 53, 0.45); }
+            50% { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 14px 32px rgba(197, 160, 89, 0.6); }
+        }
+        .wax-seal {
+            animation: waxPulse 2.6s infinite ease-in-out;
+            background: radial-gradient(circle at 30% 30%, #7A3B46, #3F1B22);
+        }
+
+        /* تدرج النص الذهبي الملكي */
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #9B7631 0%, #D4AF37 50%, #9B7631 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* حركات الظهور الناعمة */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2C785;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-gold/25 selection:text-charcoal">
+
+    <!-- خلفية الجزيئات الذهبية المتحركة -->
+    <canvas id="sparkle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- =====================================================================
+1. شاشة البداية: الظرف التفاعلي بختم الشمع (ع & ح)
+    ====================================================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-ivory via-cream to-ivory px-4 select-none">
+        <div class="text-center mb-6 space-y-2">
+            <span class="inline-block px-4 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-dark text-xs font-bold tracking-wider">
+                دعوة خاصة لحضور حفل خطوبة
+            </span>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal">عمر &amp; حبيبة</h2>
+        </div>
+
+        <!-- مجسم الظرف التفاعلي -->
+        <div id="envelope-box" class="envelope-container relative w-full max-w-[340px] sm:max-w-[400px] h-[230px] sm:h-[260px] mx-auto my-4">
+            <!-- جسم الظرف الخلفي -->
+            <div class="absolute inset-0 rounded-2xl bg-[#EAE0CE] border-2 border-gold/50 shadow-royal"></div>
+
+            <!-- بطاقة الدعوة الداخلية -->
+            <div class="envelope-letter absolute inset-x-4 top-4 bottom-4 rounded-xl bg-ivory border border-gold/40 shadow-md flex flex-col items-center justify-center p-4 text-center z-10">
+                <p class="font-amiri text-gold-dark text-lg sm:text-xl font-bold">بكل الحب ندعوكم</p>
+                <p class="font-amiri text-2xl sm:text-3xl text-burgundy font-bold mt-1">عمر &amp; حبيبة</p>
+                <span class="text-[11px] text-charcoal/60 mt-2">تتشرف عائلتا العروسين بدعوتكم</span>
+            </div>
+
+            <!-- الجيب الأمامي للظرف -->
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-[#E5D8C0] via-[#EFE5D3] to-transparent border-b-2 border-x-2 border-gold/50 z-15 pointer-events-none" style="clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%);"></div>
+
+            <!-- غطاء الظرف العلوي (Flap) -->
+            <div class="envelope-flap absolute inset-0 rounded-t-2xl bg-gradient-to-b from-[#DFD0B5] to-[#EFE5D3] border-t-2 border-gold/60 shadow-md"></div>
+
+            <!-- الختم الشمعي الملكي -->
+            <div class="wax-seal absolute top-[54%] left-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-gold-light/80 flex flex-col items-center justify-center text-ivory z-30">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-gold-light/60 flex items-center justify-center">
+                    <span class="font-amiri text-xl sm:text-2xl font-bold text-gold-light tracking-wide">ع &amp; ح</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center space-y-3">
+            <button id="open-envelope-btn" type="button" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-dark text-ivory font-bold text-base shadow-lg hover:shadow-gold-glow border border-gold/50 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center gap-2.5 mx-auto cursor-pointer">
+                <i class="fa-solid fa-envelope-open-text text-gold-light"></i>
+                <span>افتح الدعوة</span>
+            </button>
+            <p class="text-xs text-charcoal/60">اضغط على الختم الشمعي أو الزر لفتح بطاقة الدعوة</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         زر التحكم العائم بالصوت وعنصر الصوت المخصص
+    ====================================================================== -->
+    <audio id="custom-bg-audio" loop preload="auto" class="hidden"></audio>
+    <div class="fixed bottom-5 left-5 z-40">
+        <button id="audio-toggle-btn" type="button" title="تشغيل / كتم الموسيقى" class="w-12 h-12 rounded-full bg-ivory/95 backdrop-blur-md border border-gold/50 text-gold-dark shadow-royal flex items-center justify-center hover:bg-gold hover:text-white transition-all duration-300 cursor-pointer">
+            <i id="audio-icon" class="fa-solid fa-volume-xmark text-lg"></i>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+2. محتوى صفحة الدعوة الرئيسي
+    ====================================================================== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 sm:space-y-20">
+
+        <!-- البطاقة الافتتاحية (الآية القرآنية وأسماء العروسين) -->
+        <section class="fade-up relative bg-ivory/90 backdrop-blur-md rounded-3xl border border-gold/40 shadow-royal p-6 sm:p-12 lg:p-16 text-center overflow-hidden">
+            
+            <!-- زخارف الزوايا الذهبية -->
+            <svg class="absolute top-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M95 18 C68 18, 48 30, 35 50 C26 65, 20 80, 18 95" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="absolute top-3 left-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none -scale-x-100" viewBox="0 0 100 100" fill="none">
+                <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M95 18 C68 18, 48 30, 35 50 C26 65, 20 80, 18 95" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="absolute bottom-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none -scale-y-100" viewBox="0 0 100 100" fill="none">
+                <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="absolute bottom-3 left-3 w-20 h-20 sm:w-28 sm:h-28 text-gold/45 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+                <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="85" cy="15" r="3" fill="currentColor"/>
+            </svg>
+
+            <!-- الآية القرآنية المباركة -->
+            <div class="max-w-2xl mx-auto mb-8">
+                <p class="font-amiri text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-gold-dark font-bold">
+                    ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+                </p>
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <span class="h-[1px] w-14 sm:w-24 bg-gold/50"></span>
+                    <i class="fa-solid fa-ring text-gold text-sm"></i>
+                    <span class="h-[1px] w-14 sm:w-24 bg-gold/50"></span>
+                </div>
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-cream border border-gold/30 text-gold-dark font-bold text-xs sm:text-sm tracking-wide mb-4">
+                دعوة حفل خطوبة
+            </span>
+
+            <!-- أسماء العروسين بخط مزخرف كبير -->
+            <div class="relative my-6 sm:my-10 py-6 px-4">
+                <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-gold/30 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-dashed border-gold/40 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+                <h1 class="relative z-10 font-amiri text-5xl sm:text-7xl lg:text-8xl font-bold leading-tight">
+                    <span class="block sm:inline gold-text-gradient">عمر</span>
+                    <span class="block sm:inline font-amiri italic text-3xl sm:text-5xl text-burgundy mx-2 sm:mx-5 my-1 sm:my-0">&amp;</span>
+                    <span class="block sm:inline gold-text-gradient">حبيبة</span>
+                </h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-charcoal/80 max-w-xl mx-auto leading-relaxed">
+                بكل الحب والبهجة، تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحتنا وحضور حفل خطوبتنا؛ فبحضوركم تكتمل سعادتنا وتزدان ليلتنا.
+            </p>
+        </section>
+
+        <!-- العداد التنازلي الحي (Countdown) -->
+        <section class="fade-up text-center space-y-6">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-gold-dark">العد التنازلي للفرحة</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal mt-1">كم تبقى على لقائنا؟</h2>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
+                <div class="bg-ivory/95 rounded-2xl border border-gold/40 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-seconds" class="font-amiri text-3xl sm:text-5xl font-bold text-burgundy">00</span>
+                    <span class="text-xs sm:text-sm text-charcoal/70 mt-1 font-medium">ثانية</span>
+                </div>
+                <div class="bg-ivory/95 rounded-2xl border border-gold/40 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-minutes" class="font-amiri text-3xl sm:text-5xl font-bold text-charcoal">00</span>
+                    <span class="text-xs sm:text-sm text-charcoal/70 mt-1 font-medium">دقيقة</span>
+                </div>
+                <div class="bg-ivory/95 rounded-2xl border border-gold/40 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-hours" class="font-amiri text-3xl sm:text-5xl font-bold text-charcoal">00</span>
+                    <span class="text-xs sm:text-sm text-charcoal/70 mt-1 font-medium">ساعة</span>
+                </div>
+                <div class="bg-gradient-to-b from-ivory to-cream rounded-2xl border border-gold/60 shadow-royal p-3 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="cd-days" class="font-amiri text-3xl sm:text-5xl font-bold text-gold-dark">00</span>
+                    <span class="text-xs sm:text-sm text-charcoal/85 mt-1 font-bold">يوم</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- بطاقة تفاصيل الحفل (التاريخ، الساعة، القاعة، الخريطة، التقويم) -->
+        <section class="fade-up bg-ivory/95 backdrop-blur-md rounded-3xl border border-gold/40 shadow-royal p-6 sm:p-10">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold tracking-widest text-gold-dark">الموعد والمكان</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal mt-1">تفاصيل حفل الخطوبة</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- التاريخ -->
+                <div class="bg-cream/75 rounded-2xl p-6 border border-gold/30 text-center flex flex-col items-center justify-center hover:border-gold/70 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-3.5">
+                        <i class="fa-regular fa-calendar-check text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-charcoal text-base mb-1">التاريخ</h3>
+                    <p id="ui-date" class="font-amiri text-xl sm:text-2xl text-burgundy font-bold">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
+                </div>
+
+                <!-- الساعة -->
+                <div class="bg-cream/75 rounded-2xl p-6 border border-gold/30 text-center flex flex-col items-center justify-center hover:border-gold/70 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-3.5">
+                        <i class="fa-regular fa-clock text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-charcoal text-base mb-1">الساعة</h3>
+                    <p id="ui-time" class="font-amiri text-xl sm:text-2xl text-burgundy font-bold">٧:٠٠ مساءً</p>
+                </div>
+
+                <!-- المكان -->
+                <div class="bg-cream/75 rounded-2xl p-6 border border-gold/30 text-center flex flex-col items-center justify-center hover:border-gold/70 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-3.5">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-charcoal text-base mb-1">المكان</h3>
+                    <p id="ui-venue" class="font-amiri text-xl sm:text-2xl text-burgundy font-bold">قاعة اللؤلؤة الملكية - القاهرة</p>
+                    <p id="ui-address" class="text-xs sm:text-sm text-charcoal/75 mt-1.5">شارع النيل، بجوار فندق فورسيزونز</p>
+                </div>
+            </div>
+
+            <!-- أزرار الخريطة وإضافة للتقويم -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a id="ui-map-link" href="https://maps.google.com/?q=Cairo,Egypt" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white font-bold shadow-md hover:shadow-gold-glow transform hover:-translate-y-0.5 transition-all duration-300">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>الموقع على الخريطة</span>
+                </a>
+
+                <button id="add-calendar-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-cream hover:bg-gold/15 text-charcoal border border-gold/50 font-bold shadow-sm transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
+                    <i class="fa-regular fa-calendar-plus text-gold-dark"></i>
+                    <span>إضافة للتقويم</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+3. قسم تأكيد الحضور وحائط التهاني (RSVP & Guestbook)
+        ====================================================================== -->
+        <section class="fade-up space-y-10">
+            <div class="bg-ivory/95 backdrop-blur-md rounded-3xl border border-gold/40 shadow-royal p-6 sm:p-10">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold tracking-widest text-gold-dark">يسعدنا تشريفكم</span>
+                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-charcoal mt-1">تأكيد الحضور وحائط التهاني</h2>
+                    <p class="text-sm text-charcoal/70 mt-2">اتركوا لنا كلمة طيبة تبقى ذكرى جميلة في قلوبنا</p>
+                </div>
+
+                <form id="rsvp-form" class="max-w-xl mx-auto space-y-5">
+                    <div>
+                        <label for="guest-name" class="block text-sm font-bold text-charcoal mb-1.5">اسم الضيف الكريم *</label>
+                        <input type="text" id="guest-name" required maxlength="60" placeholder="مثال: أحمد محمود والعائلة" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guest-status" class="block text-sm font-bold text-charcoal mb-1.5">حالة الحضور</label>
+                            <select id="guest-status" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                                <option value="attending">سأحضر بكل سرور ✨</option>
+                                <option value="declining">أعتذر عن الحضور 💐</option>
+                            </select>
+                        </div>
+
+                        <div id="companions-field">
+                            <label for="guest-count" class="block text-sm font-bold text-charcoal mb-1.5">عدد الحضور (شامل المرافقين)</label>
+                            <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                                <option value="1">فرد واحد (١)</option>
+                                <option value="2" selected>فردان (٢)</option>
+                                <option value="3">٣ أفراد</option>
+                                <option value="4">٤ أفراد</option>
+                                <option value="5">٥ أفراد</option>
+                                <option value="6">٦ أفراد</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guest-message" class="block text-sm font-bold text-charcoal mb-1.5">رسالة تهنئة للعروسين *</label>
+                        <textarea id="guest-message" rows="3" required maxlength="350" placeholder="اكتب تهنئتك لعمر وحبيبة هنا..." class="w-full px-4 py-3 rounded-xl bg-cream/70 border border-gold/40 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-rsvp-btn" class="w-full py-3.5 px-6 rounded-xl bg-burgundy hover:bg-burgundy-dark text-ivory font-bold text-base shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane text-gold-light"></i>
+                        <span>إرسال التهنئة وتأكيد الحضور</span>
+                    </button>
+                </form>
+
+                <!-- رسالة شكر أنيقة عند الإرسال -->
+                <div id="rsvp-thankyou-toast" class="hidden max-w-xl mx-auto mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm text-center font-bold shadow-sm">
+                    <i class="fa-solid fa-circle-check text-emerald-600 ml-1.5"></i>
+                    شكراً لمشاركتنا فرحتنا! تم تسجيل ردك وإضافة تهنئتك في حائط التهاني بنجاح.
+                </div>
+            </div>
+
+            <!-- حائط التهاني -->
+            <div class="space-y-5">
+                <div class="flex items-center justify-between px-2">
+                    <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-charcoal flex items-center gap-2">
+                        <i class="fa-solid fa-heart text-gold"></i>
+                        <span>حائط التهاني</span>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <span id="db-sync-badge" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            متصل سحابياً
+                        </span>
+                        <span id="wishes-count-badge" class="text-xs sm:text-sm bg-gold/15 text-gold-dark px-3.5 py-1 rounded-full font-bold">0 تهنئة</span>
+                    </div>
+                </div>
+
+                <div id="wishes-wall" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- تُعرض التهاني هنا تلقائياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- التذييل وزر لوحة تحكم العروسين -->
+        <footer class="text-center pt-8 pb-14 border-t border-gold/25 space-y-3">
+            <p class="font-amiri text-2xl text-gold-dark font-bold">عمر &amp; حبيبة</p>
+            <p class="text-xs text-charcoal/60">مع أطيب الأمنيات بليلة لا تُنسى</p>
+            <div class="pt-3">
+                <button id="open-admin-btn" type="button" class="inline-flex items-center gap-2 text-xs text-charcoal/55 hover:text-gold-dark bg-cream/80 hover:bg-gold/15 border border-gold/30 px-4 py-2 rounded-full transition-all cursor-pointer">
+                    <i class="fa-solid fa-lock text-[11px]"></i>
+                    <span>لوحة تحكم العروسين</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+4. لوحة تحكم العروسين الشاملة (Modal)
+    ====================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/65 backdrop-blur-sm p-4">
+        <div class="bg-ivory rounded-3xl border border-gold/50 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- رأس النافذة -->
+            <div class="px-6 py-4 bg-cream border-b border-gold/35 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-burgundy text-gold-light flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-amiri text-xl sm:text-2xl font-bold text-charcoal">لوحة تحكم العروسين</h3>
+                        <p class="text-[11px] text-charcoal/65">تعديل بيانات الحفل والصوت وإدارة الحضور ومشاركة الرابط</p>
+                    </div>
+                </div>
+                <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-full bg-ivory text-charcoal/70 hover:text-charcoal hover:bg-gold/15 flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- شاشة إدخال الرقم السري -->
+            <div id="admin-login-screen" class="p-8 text-center space-y-5">
+                <div class="w-16 h-16 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-charcoal text-lg">أدخل الرقم السري للعروسين</h4>
+                    <p class="text-xs text-charcoal/65 mt-1">الرقم السري الافتراضي هو: <span class="font-bold text-burgundy">2026</span></p>
+                </div>
+                <form id="admin-pin-form" class="max-w-xs mx-auto space-y-3">
+                    <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-3 rounded-xl bg-cream border border-gold/45 focus:outline-none focus:border-gold">
+                    <p id="admin-pin-error" class="hidden text-xs text-red-600 font-bold">الرقم السري غير صحيح، حاول مرة أخرى</p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm transition-colors cursor-pointer">
+                        دخول
+                    </button>
+                </form>
+            </div>
+
+            <!-- محتوى لوحة التحكم بعد تسجيل الدخول -->
+            <div id="admin-dashboard-screen" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+                
+                <!-- أزرار التبويبات -->
+                <div class="flex bg-cream p-1.5 rounded-2xl border border-gold/35 gap-1">
+                    <button type="button" id="tab-btn-settings" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-burgundy text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>تعديل بيانات الحفل والصوت</span>
+                    </button>
+                    <button type="button" id="tab-btn-guests" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal/70 hover:text-charcoal transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-users"></i>
+                        <span>إدارة الحضور والتهاني (<span id="admin-tab-count">0</span>)</span>
+                    </button>
+                </div>
+
+                <!-- التبويب الأول: تعديل بيانات الحفل والصوت -->
+                <div id="tab-panel-settings" class="space-y-5">
+                    <form id="admin-settings-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-datetime" class="block text-xs font-bold text-charcoal mb-1">تاريخ ووقت الحفل (للعد التنازلي والتقويم) *</label>
+                                <input type="datetime-local" id="input-datetime" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label for="input-venue" class="block text-xs font-bold text-charcoal mb-1">اسم القاعة *</label>
+                                <input type="text" id="input-venue" required placeholder="مثال: قاعة اللؤلؤة الملكية" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="input-address" class="block text-xs font-bold text-charcoal mb-1">العنوان التفصيلي *</label>
+                            <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm focus:outline-none focus:border-gold">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="input-maps" class="block text-xs font-bold text-charcoal mb-1">رابط خرائط جوجل (Google Maps) *</label>
+                                <input type="url" id="input-maps" required placeholder="https://maps.google.com/..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm text-left focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label for="input-pin" class="block text-xs font-bold text-charcoal mb-1">الرقم السري للوحة</label>
+                                <input type="text" id="input-pin" maxlength="10" placeholder="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/80 border border-gold/40 text-charcoal text-sm text-center font-bold focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+
+                        <!-- قسم إعدادات الصوت والموسيقى -->
+                        <div class="p-4 rounded-2xl bg-cream/70 border border-gold/35 space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <span class="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                                    <i class="fa-solid fa-music text-gold-dark"></i>
+                                    <span>إعدادات الصوت والموسيقى</span>
+                                </span>
+                                <span id="audio-mode-badge" class="text-[11px] bg-gold/15 text-gold-dark px-2.5 py-0.5 rounded-full font-bold">
+                                    الوضع الحالي: البيانو الافتراضي
+                                </span>
+                            </div>
+
+                            <div>
+                                <label for="input-audio-url" class="block text-[11px] font-bold text-charcoal/80 mb-1">رابط ملف صوتي مباشر (MP3 / WAV / OGG) - يُحفظ سحابياً للجميع</label>
+                                <input type="url" id="input-audio-url" placeholder="https://example.com/song.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-gold/40 text-charcoal text-xs text-left focus:outline-none focus:border-gold">
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <label for="input-audio-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ivory hover:bg-gold/15 text-charcoal border border-gold/45 text-xs font-bold cursor-pointer transition-colors">
+                                    <i class="fa-solid fa-folder-open text-gold-dark"></i>
+                                    <span>اختيار ملف صوتي من الجهاز</span>
+                                </label>
+                                <input type="file" id="input-audio-file" accept="audio/*" class="hidden">
+
+                                <button type="button" id="test-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-bold transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span>تجربة الصوت الآن</span>
+                                </button>
+
+                                <button type="button" id="reset-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cream hover:bg-gold/20 text-charcoal/80 border border-gold/35 text-xs font-bold transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-rotate-left text-gold-dark"></i>
+                                    <span>استعادة موسيقى البيانو الافتراضية</span>
+                                </button>
+                            </div>
+                            <p id="audio-file-status" class="hidden text-[11px] text-emerald-700 font-bold"></p>
+                        </div>
+
+                        <div id="settings-saved-alert" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold text-center">
+                            <i class="fa-solid fa-circle-check ml-1"></i> تم حفظ التعديلات سحابياً وتحديث صفحة الدعوة للجميع!
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-white font-bold text-sm shadow-md hover:shadow-gold-glow transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>حفظ التعديلات ونشرها للجميع</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- التبويب الثاني: إدارة الحضور والتهاني -->
+                <div id="tab-panel-guests" class="hidden space-y-5">
+                    <!-- بطاقات الإحصائيات -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-center">
+                            <span class="text-xs text-emerald-800 font-bold block">إجمالي الحضور</span>
+                            <span id="stat-confirmed-people" class="font-amiri text-3xl font-bold text-emerald-700 mt-1 block">0</span>
+                            <span class="text-[10px] text-emerald-600">شامل المرافقين</span>
+                        </div>
+                        <div class="bg-cream border border-gold/35 rounded-2xl p-3.5 text-center">
+                            <span class="text-xs text-charcoal/80 font-bold block">المؤكدون</span>
+                            <span id="stat-confirmed-docs" class="font-amiri text-3xl font-bold text-gold-dark mt-1 block">0</span>
+                            <span class="text-[10px] text-charcoal/60">دعوة</span>
+                        </div>
+                        <div class="bg-red-50/70 border border-red-200 rounded-2xl p-3.5 text-center">
+                            <span class="text-xs text-burgundy font-bold block">المعتذرون</span>
+                            <span id="stat-declined-docs" class="font-amiri text-3xl font-bold text-burgundy mt-1 block">0</span>
+                            <span class="text-[10px] text-burgundy/70">دعوة</span>
+                        </div>
+                    </div>
+
+                    <!-- قائمة الأسماء وزر النسخ -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h5 class="font-bold text-charcoal text-sm">قائمة المدعوين والتهاني</h5>
+                            <div class="flex items-center gap-2">
+                                <button id="refresh-guests-btn" type="button" class="text-xs bg-cream hover:bg-gold/15 text-charcoal border border-gold/40 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate text-gold-dark"></i>
+                                    <span>تحديث</span>
+                                </button>
+                                <button id="copy-guests-btn" type="button" class="text-xs bg-gold/15 hover:bg-gold/25 text-gold-dark font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-copy"></i>
+                                    <span>نسخ قائمة الحضور</span>
+                                </button>
+                            </div>
+                        </div>
+                        <p id="copy-guests-feedback" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 p-2 rounded-lg text-center font-bold">
+                            تم نسخ قائمة الحضور المؤكدة بنجاح!
+                        </p>
+
+                        <div id="admin-wishes-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                            <!-- تُعرض العناصر هنا ديناميكياً -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم نسخ رابط الموقع للمشاركة -->
+                <div class="pt-4 border-t border-gold/30 space-y-2.5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                            <i class="fa-solid fa-link text-gold-dark"></i>
+                            <span>رابط الدعوة للمشاركة مع المدعوين</span>
+                        </span>
+                        <button id="generate-share-link-btn" type="button" class="text-xs bg-burgundy hover:bg-burgundy-dark text-white font-bold px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-share-nodes"></i>
+                            <span>نسخ رابط الدعوة</span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-charcoal/65 leading-relaxed">
+                        جميع التعديلات التي تحفظها من اللوحة تُخزَّن في قاعدة البيانات السحابية وتظهر تلقائياً لكل من يفتح رابط موقعك.
+                    </p>
+                    <input type="text" id="share-link-output" readonly dir="ltr" placeholder="اضغط على الزر لنسخ الرابط..." class="w-full px-3 py-2 rounded-xl bg-cream border border-gold/35 text-xs text-charcoal/80 text-left focus:outline-none">
+                    <p id="share-link-copied-msg" class="hidden text-xs text-emerald-700 font-bold text-center">
+                        <i class="fa-solid fa-check ml-1"></i> تم نسخ الرابط إلى الحافظة بنجاح!
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         كود JavaScript المربوط بـ Firebase Realtime Database
+    ====================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* -----------------------------------------------------------------
+1. رابط قاعدة بيانات Firebase الخاص بك
+            ----------------------------------------------------------------- */
+            const FIREBASE_DB_URL = "https://omar-habiba-default-rtdb.europe-west1.firebasedatabase.app";
+
+            const STORAGE_KEYS = {
+                SETTINGS: 'omar_habiba_event_settings_v3',
+                WISHES: 'omar_habiba_rsvp_wishes_v3'
+            };
+
+            const DEFAULT_SETTINGS = {
+                datetime: '2026-12-25T19:00',
+                venue: 'قاعة اللؤلؤة الملكية - القاهرة',
+                address: 'شارع النيل، بجوار فندق فورسيزونز',
+                mapsUrl: 'https://maps.google.com/?q=Cairo,Egypt',
+                audioUrl: '',
+                pin: '2026'
+            };
+
+            let eventSettings = { ...DEFAULT_SETTINGS };
+            let wishesList = [];
+            let isAdminAuthenticated = false;
+            let localAudioObjectUrl = '';
+            let localAudioFileName = '';
+
+            /* -----------------------------------------------------------------
+2. دوال الاتصال بـ Firebase Realtime Database (REST API)
+            ----------------------------------------------------------------- */
+            async function fetchCloudSettings() {
+                if (!FIREBASE_DB_URL) return;
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/settings.json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && typeof data === 'object') {
+                            eventSettings = { ...eventSettings, ...data };
+                            saveSettingsLocally();
+                            syncSettingsToUI();
+                        }
+                    }
+                } catch (e) {
+                    console.warn('تعذر جلب الإعدادات من السحابة:', e);
+                }
+            }
+
+            async function pushCloudSettings() {
+                if (!FIREBASE_DB_URL) return false;
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/settings.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(eventSettings)
+                    });
+                    return res.ok;
+                } catch (e) {
+                    console.warn('تعذر رفع الإعدادات للسحابة:', e);
+                    return false;
+                }
+            }
+
+            async function fetchCloudWishes() {
+                if (!FIREBASE_DB_URL) return;
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/wishes.json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        const badge = document.getElementById('db-sync-badge');
+                        if (badge) badge.classList.remove('hidden');
+
+                        if (data && typeof data === 'object') {
+                            const items = Object.keys(data).map(key => ({
+                                ...data[key],
+                                id: key
+                            }));
+                            items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                            wishesList = items;
+                        } else {
+                            wishesList = [];
+                        }
+                        saveWishesLocally();
+                        renderWishesWall();
+                        if (isAdminAuthenticated) renderAdminGuests();
+                    }
+                } catch (e) {
+                    console.warn('تعذر جلب التهاني من السحابة:', e);
+                }
+            }
+
+            async function pushNewWishToCloud(wishObj) {
+                if (!FIREBASE_DB_URL) return null;
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/wishes.json`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(wishObj)
+                    });
+                    if (res.ok) {
+                        const result = await res.json();
+                        return result.name;
+                    }
+                } catch (e) {
+                    console.warn('تعذر إرسال التهنئة للسحابة:', e);
+                }
+                return null;
+            }
+
+            async function deleteWishFromCloud(wishId) {
+                if (!FIREBASE_DB_URL || !wishId) return;
+                try {
+                    await fetch(`${FIREBASE_DB_URL}/wishes/${encodeURIComponent(wishId)}.json`, {
+                        method: 'DELETE'
+                    });
+                } catch (e) {
+                    console.warn('تعذر حذف التهنئة من السحابة:', e);
+                }
+            }
+
+            /* -----------------------------------------------------------------
+3. التخزين المحلي الاحتياطي والتهيئة الأولية
+            ----------------------------------------------------------------- */
+            function loadLocalCache() {
+                try {
+                    const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                    if (savedSettings) {
+                        const parsed = JSON.parse(savedSettings);
+                        if (parsed && typeof parsed === 'object') {
+                            eventSettings = { ...eventSettings, ...parsed };
+                        }
+                    }
+                } catch (e) {}
+
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    if (params.get('dt')) eventSettings.datetime = params.get('dt');
+                    if (params.get('venue')) eventSettings.venue = params.get('venue');
+                    if (params.get('addr')) eventSettings.address = params.get('addr');
+                    if (params.get('map')) eventSettings.mapsUrl = params.get('map');
+                    if (params.get('audio')) eventSettings.audioUrl = params.get('audio');
+                } catch (e) {}
+
+                try {
+                    const savedWishes = localStorage.getItem(STORAGE_KEYS.WISHES);
+                    if (savedWishes) {
+                        const parsed = JSON.parse(savedWishes);
+                        if (Array.isArray(parsed)) wishesList = parsed;
+                    }
+                } catch (e) {}
+            }
+
+            function saveSettingsLocally() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(eventSettings));
+                } catch (e) {}
+            }
+
+            function saveWishesLocally() {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.WISHES, JSON.stringify(wishesList));
+                } catch (e) {}
+            }
+
+            function formatArabicDateAndTime(isoString) {
+                try {
+                    const dateObj = new Date(isoString);
+                    if (isNaN(dateObj.getTime())) {
+                        return { dateText: 'الجمعة، ٢٥ ديسمبر ٢٠٢٦', timeText: '٧:٠٠ مساءً' };
+                    }
+                    const dateText = dateObj.toLocaleDateString('ar-EG', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    const timeText = dateObj.toLocaleTimeString('ar-EG', {
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                    return { dateText, timeText };
+                } catch (e) {
+                    return { dateText: 'الجمعة، ٢٥ ديسمبر ٢٠٢٦', timeText: '٧:٠٠ مساءً' };
+                }
+            }
+
+            function updateAudioModeIndicator() {
+                try {
+                    const badge = document.getElementById('audio-mode-badge');
+                    if (!badge) return;
+                    if (localAudioObjectUrl) {
+                        badge.textContent = `الوضع الحالي: ملف محلي (${localAudioFileName})`;
+                    } else if (eventSettings.audioUrl && eventSettings.audioUrl.trim() !== '') {
+                        badge.textContent = 'الوضع الحالي: رابط صوتي مخصص';
+                    } else {
+                        badge.textContent = 'الوضع الحالي: البيانو الافتراضي';
+                    }
+                } catch (e) {}
+            }
+
+            function syncSettingsToUI() {
+                try {
+                    const { dateText, timeText } = formatArabicDateAndTime(eventSettings.datetime);
+                    const uiDate = document.getElementById('ui-date');
+                    const uiTime = document.getElementById('ui-time');
+                    const uiVenue = document.getElementById('ui-venue');
+                    const uiAddress = document.getElementById('ui-address');
+                    const uiMapLink = document.getElementById('ui-map-link');
+
+                    if (uiDate) uiDate.textContent = dateText;
+                    if (uiTime) uiTime.textContent = timeText;
+                    if (uiVenue) uiVenue.textContent = eventSettings.venue;
+                    if (uiAddress) uiAddress.textContent = eventSettings.address;
+                    if (uiMapLink) uiMapLink.href = eventSettings.mapsUrl || 'https://maps.google.com';
+
+                    const inDt = document.getElementById('input-datetime');
+                    const inVenue = document.getElementById('input-venue');
+                    const inAddr = document.getElementById('input-address');
+                    const inMaps = document.getElementById('input-maps');
+                    const inAudio = document.getElementById('input-audio-url');
+                    const inPin = document.getElementById('input-pin');
+
+                    if (inDt) inDt.value = eventSettings.datetime;
+                    if (inVenue) inVenue.value = eventSettings.venue;
+                    if (inAddr) inAddr.value = eventSettings.address;
+                    if (inMaps) inMaps.value = eventSettings.mapsUrl;
+                    if (inAudio) inAudio.value = eventSettings.audioUrl || '';
+                    if (inPin) inPin.value = eventSettings.pin;
+
+                    updateAudioModeIndicator();
+                    updateCountdown();
+                } catch (e) {
+                    console.warn('خطأ أثناء تحديث الواجهة:', e);
+                }
+            }
+
+            /* -----------------------------------------------------------------
+4. محرك الصوت المزدوج (HTML5 Audio + Web Audio API Piano Fallback)
+            ----------------------------------------------------------------- */
+            const customBgAudio = document.getElementById('custom-bg-audio');
+            const audioToggleBtn = document.getElementById('audio-toggle-btn');
+            const audioIcon = document.getElementById('audio-icon');
+
+            let audioCtx = null;
+            let isAudioPlaying = false;
+            let pianoTimer = null;
+            let currentNoteIdx = 0;
+
+            const pianoNotes = [
+                261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+                220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63,
+                174.61, 220.00, 261.63, 329.63, 349.23, 329.63, 261.63, 220.00,
+                196.00, 246.94, 293.66, 392.00, 440.00, 392.00, 293.66, 246.94
+            ];
+
+            function playSoftNote(freq) {
+                try {
+                    if (!audioCtx || !isAudioPlaying) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 1.9);
+                } catch (e) {}
+            }
+
+            function startFallbackPiano() {
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
+                    }
+                    if (!audioCtx) return;
+
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+
+                    isAudioPlaying = true;
+                    if (audioIcon) audioIcon.className = 'fa-solid fa-volume-high text-lg';
+
+                    if (pianoTimer) clearInterval(pianoTimer);
+                    playSoftNote(pianoNotes[currentNoteIdx]);
+                    currentNoteIdx = (currentNoteIdx + 1) % pianoNotes.length;
+
+                    pianoTimer = setInterval(() => {
+                        if (isAudioPlaying) {
+                            playSoftNote(pianoNotes[currentNoteIdx]);
+                            currentNoteIdx = (currentNoteIdx + 1) % pianoNotes.length;
+                        }
+                    }, 680);
+                } catch (e) {}
+            }
+
+            function getActiveCustomAudioSource() {
+                try {
+                    if (localAudioObjectUrl) return localAudioObjectUrl;
+                    const inputEl = document.getElementById('input-audio-url');
+                    const liveInputUrl = inputEl ? inputEl.value.trim() : '';
+                    if (liveInputUrl) return liveInputUrl;
+                    if (eventSettings.audioUrl && eventSettings.audioUrl.trim() !== '') {
+                        return eventSettings.audioUrl.trim();
+                    }
+                } catch (e) {}
+                return '';
+            }
+
+            function stopAllAudio(updateIcon = true) {
+                isAudioPlaying = false;
+                if (updateIcon && audioIcon) {
+                    audioIcon.className = 'fa-solid fa-volume-xmark text-lg';
+                }
+                if (pianoTimer) {
+                    clearInterval(pianoTimer);
+                    pianoTimer = null;
+                }
+                try {
+                    if (customBgAudio) customBgAudio.pause();
+                } catch (e) {}
+            }
+
+            function startBackgroundAudio() {
+                try {
+                    stopAllAudio(false);
+                    const customSource = getActiveCustomAudioSource();
+
+                    if (customSource && customBgAudio) {
+                        if (customBgAudio.src !== customSource) {
+                            customBgAudio.src = customSource;
+                        }
+                        customBgAudio.volume = 0.65;
+                        isAudioPlaying = true;
+                        if (audioIcon) audioIcon.className = 'fa-solid fa-volume-high text-lg';
+
+                        const playPromise = customBgAudio.play();
+                        if (playPromise !== undefined) {
+                            playPromise.catch(() => {
+                                startFallbackPiano();
+                            });
+                        }
+                        return;
+                    }
+                    startFallbackPiano();
+                } catch (e) {
+                    startFallbackPiano();
+                }
+            }
+
+            if (customBgAudio) {
+                customBgAudio.addEventListener('error', () => {
+                    if (isAudioPlaying) startFallbackPiano();
+                });
+            }
+
+            if (audioToggleBtn) {
+                audioToggleBtn.addEventListener('click', () => {
+                    if (isAudioPlaying) {
+                        stopAllAudio(true);
+                    } else {
+                        startBackgroundAudio();
+                    }
+                });
+            }
+
+            /* -----------------------------------------------------------------
+5. شاشة البداية: الظرف التفاعلي
+            ----------------------------------------------------------------- */
+            const envelopeOverlay = document.getElementById('envelope-overlay');
+            const envelopeBox = document.getElementById('envelope-box');
+            const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+            let envelopeOpened = false;
+
+            function handleOpenEnvelope() {
+                if (envelopeOpened) return;
+                envelopeOpened = true;
+
+                try {
+                    if (envelopeBox) envelopeBox.classList.add('is-open');
+                } catch (e) {}
+
+                try {
+                    startBackgroundAudio();
+                } catch (e) {}
+
+                setTimeout(() => {
+                    try {
+                        if (envelopeOverlay) {
+                            envelopeOverlay.classList.add('hidden-overlay');
+                        }
+                        revealVisibleElements();
+                    } catch (e) {}
+                }, 750);
+            }
+
+            if (openEnvelopeBtn) {
+                openEnvelopeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    handleOpenEnvelope();
+                });
+            }
+            if (envelopeBox) {
+                envelopeBox.addEventListener('click', handleOpenEnvelope);
+            }
+
+            /* -----------------------------------------------------------------
+6. العداد التنازلي الحي (Countdown)
+            ----------------------------------------------------------------- */
+            function updateCountdown() {
+                try {
+                    const targetTime = new Date(eventSettings.datetime).getTime();
+                    const diff = targetTime - Date.now();
+
+                    const dEl = document.getElementById('cd-days');
+                    const hEl = document.getElementById('cd-hours');
+                    const mEl = document.getElementById('cd-minutes');
+                    const sEl = document.getElementById('cd-seconds');
+
+                    if (!dEl || !hEl || !mEl || !sEl) return;
+
+                    if (isNaN(targetTime) || diff <= 0) {
+                        dEl.textContent = '00';
+                        hEl.textContent = '00';
+                        mEl.textContent = '00';
+                        sEl.textContent = '00';
+                        return;
+                    }
+
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const minutes = Math.floor((diff / 1000 / 60) % 60);
+                    const seconds = Math.floor((diff / 1000) % 60);
+
+                    dEl.textContent = String(days).padStart(2, '0');
+                    hEl.textContent = String(hours).padStart(2, '0');
+                    mEl.textContent = String(minutes).padStart(2, '0');
+                    sEl.textContent = String(seconds).padStart(2, '0');
+                } catch (e) {}
+            }
+            setInterval(updateCountdown, 1000);
+
+            /* -----------------------------------------------------------------
+7. إضافة الموعد إلى التقويم (.ics File Download)
+            ----------------------------------------------------------------- */
+            const addCalendarBtn = document.getElementById('add-calendar-btn');
+            if (addCalendarBtn) {
+                addCalendarBtn.addEventListener('click', () => {
+                    try {
+                        const start = new Date(eventSettings.datetime);
+                        if (isNaN(start.getTime())) return;
+                        const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+                        const toICSFormat = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+                        const icsData = [
+                            'BEGIN:VCALENDAR',
+                            'VERSION:2.0',
+                            'PRODID:-//OmarAndHabiba//Engagement//AR',
+                            'BEGIN:VEVENT',
+                            `DTSTART:${toICSFormat(start)}`,
+                            `DTEND:${toICSFormat(end)}`,
+                            'SUMMARY:حفل خطوبة عمر وحبيبة',
+                            `DESCRIPTION:يسرنا تشريفكم لحضور حفل خطوبة عمر وحبيبة. الموقع: ${eventSettings.mapsUrl}`,
+                            `LOCATION:${eventSettings.venue} - ${eventSettings.address}`,
+                            'END:VEVENT',
+                            'END:VCALENDAR'
+                        ].join('\r\n');
+
+                        const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'خطوبة_عمر_وحبيبة.ics';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    } catch (e) {}
+                });
+            }
+
+            /* -----------------------------------------------------------------
+8. تأكيد الحضور وحائط التهاني (RSVP & Guestbook)
+            ----------------------------------------------------------------- */
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = String(str || '');
+                return div.innerHTML;
+            }
+
+            function renderWishesWall() {
+                try {
+                    const wallEl = document.getElementById('wishes-wall');
+                    const badgeEl = document.getElementById('wishes-count-badge');
+                    if (!wallEl || !badgeEl) return;
+
+                    badgeEl.textContent = `${wishesList.length} تهنئة`;
+
+                    if (wishesList.length === 0) {
+                        wallEl.innerHTML = `
+                            <div class="col-span-full bg-ivory/85 rounded-2xl border border-gold/30 p-8 text-center text-charcoal/65">
+                                <i class="fa-regular fa-heart text-gold text-2xl mb-2 block"></i>
+                                <p class="font-bold">كونوا أول من يترك تهنئة جميلة لعمر وحبيبة!</p>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    wallEl.innerHTML = wishesList.map(item => `
+                        <div class="bg-ivory/95 rounded-2xl border border-gold/35 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-full bg-cream border border-gold/45 flex items-center justify-center text-burgundy font-amiri font-bold text-lg shrink-0">
+                                        ${escapeHTML((item.name || 'ض').charAt(0))}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-charcoal text-sm">${escapeHTML(item.name)}</h4>
+                                        <span class="text-[11px] text-charcoal/50">${escapeHTML(item.createdAt || 'الآن')}</span>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full font-bold shrink-0 ${item.status === 'attending' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                                    ${item.status === 'attending' ? `سيحضر (${item.count || 1})` : 'معتذر'}
+                                </span>
+                            </div>
+                            <p class="text-sm text-charcoal/85 leading-relaxed">
+                                "${escapeHTML(item.message)}"
+                            </p>
+                        </div>
+                    `).join('');
+                } catch (e) {}
+            }
+
+            const guestStatusEl = document.getElementById('guest-status');
+            const companionsFieldEl = document.getElementById('companions-field');
+
+            if (guestStatusEl && companionsFieldEl) {
+                guestStatusEl.addEventListener('change', () => {
+                    if (guestStatusEl.value === 'declining') {
+                        companionsFieldEl.classList.add('opacity-40', 'pointer-events-none');
+                    } else {
+                        companionsFieldEl.classList.remove('opacity-40', 'pointer-events-none');
+                    }
+                });
+            }
+
+            const rsvpForm = document.getElementById('rsvp-form');
+            const submitRsvpBtn = document.getElementById('submit-rsvp-btn');
+            const thankYouToast = document.getElementById('rsvp-thankyou-toast');
+
+            if (rsvpForm) {
+                rsvpForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    try {
+                        const name = document.getElementById('guest-name').value.trim();
+                        const status = guestStatusEl ? guestStatusEl.value : 'attending';
+                        const count = status === 'attending' ? Number(document.getElementById('guest-count').value || 1) : 0;
+                        const message = document.getElementById('guest-message').value.trim();
+
+                        if (!name || !message) return;
+
+                        if (submitRsvpBtn) {
+                            submitRsvpBtn.disabled = true;
+                            submitRsvpBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري الإرسال...</span>';
+                        }
+
+                        const nowFormatted = new Date().toLocaleDateString('ar-EG', {
+                            month: 'short',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+
+                        const newWish = {
+                            name,
+                            status,
+                            count,
+                            message,
+                            createdAt: nowFormatted,
+                            timestamp: Date.now()
+                        };
+
+                        const cloudId = await pushNewWishToCloud(newWish);
+                        newWish.id = cloudId || ('local_' + Date.now());
+
+                        wishesList.unshift(newWish);
+                        saveWishesLocally();
+                        renderWishesWall();
+                        if (isAdminAuthenticated) renderAdminGuests();
+
+                        rsvpForm.reset();
+                        if (companionsFieldEl) companionsFieldEl.classList.remove('opacity-40', 'pointer-events-none');
+                        if (thankYouToast) {
+                            thankYouToast.classList.remove('hidden');
+                            setTimeout(() => thankYouToast.classList.add('hidden'), 5000);
+                        }
+                    } catch (err) {
+                        console.warn('خطأ أثناء إرسال التهنئة:', err);
+                    } finally {
+                        if (submitRsvpBtn) {
+                            submitRsvpBtn.disabled = false;
+                            submitRsvpBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-gold-light"></i><span>إرسال التهنئة وتأكيد الحضور</span>';
+                        }
+                    }
+                });
+            }
+
+            /* -----------------------------------------------------------------
+9. لوحة تحكم العروسين الشاملة (Admin Modal)
+            ----------------------------------------------------------------- */
+            const adminModal = document.getElementById('admin-modal');
+            const openAdminBtn = document.getElementById('open-admin-btn');
+            const closeAdminBtn = document.getElementById('close-admin-btn');
+            const adminLoginScreen = document.getElementById('admin-login-screen');
+            const adminDashboardScreen = document.getElementById('admin-dashboard-screen');
+            const adminPinForm = document.getElementById('admin-pin-form');
+            const adminPinInput = document.getElementById('admin-pin-input');
+            const adminPinError = document.getElementById('admin-pin-error');
+
+            const tabBtnSettings = document.getElementById('tab-btn-settings');
+            const tabBtnGuests = document.getElementById('tab-btn-guests');
+            const tabPanelSettings = document.getElementById('tab-panel-settings');
+            const tabPanelGuests = document.getElementById('tab-panel-guests');
+
+            function switchAdminTab(tab) {
+                if (!tabBtnSettings || !tabBtnGuests || !tabPanelSettings || !tabPanelGuests) return;
+                if (tab === 'settings') {
+                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-burgundy text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal/70 hover:text-charcoal transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabPanelSettings.classList.remove('hidden');
+                    tabPanelGuests.classList.add('hidden');
+                } else {
+                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-burgundy text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-charcoal/70 hover:text-charcoal transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                    tabPanelGuests.classList.remove('hidden');
+                    tabPanelSettings.classList.add('hidden');
+                    fetchCloudWishes();
+                }
+            }
+
+            if (tabBtnSettings) tabBtnSettings.addEventListener('click', () => switchAdminTab('settings'));
+            if (tabBtnGuests) tabBtnGuests.addEventListener('click', () => switchAdminTab('guests'));
+
+            if (openAdminBtn && adminModal) {
+                openAdminBtn.addEventListener('click', () => {
+                    adminModal.classList.remove('hidden');
+                    adminModal.classList.add('flex');
+                    if (isAdminAuthenticated) {
+                        syncSettingsToUI();
+                        fetchCloudWishes();
+                    } else if (adminPinInput) {
+                        adminPinInput.value = '';
+                        if (adminPinError) adminPinError.classList.add('hidden');
+                        setTimeout(() => adminPinInput.focus(), 100);
+                    }
+                });
+            }
+
+            function closeAdminModal() {
+                if (!adminModal) return;
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+            }
+            if (closeAdminBtn) closeAdminBtn.addEventListener('click', closeAdminModal);
+            if (adminModal) {
+                adminModal.addEventListener('click', (e) => {
+                    if (e.target === adminModal) closeAdminModal();
+                });
+            }
+
+            if (adminPinForm) {
+                adminPinForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (adminPinInput && adminPinInput.value.trim() === eventSettings.pin) {
+                        isAdminAuthenticated = true;
+                        if (adminLoginScreen) adminLoginScreen.classList.add('hidden');
+                        if (adminDashboardScreen) adminDashboardScreen.classList.remove('hidden');
+                        syncSettingsToUI();
+                        fetchCloudWishes();
+                        switchAdminTab('settings');
+                    } else {
+                        if (adminPinError) adminPinError.classList.remove('hidden');
+                        if (adminPinInput) {
+                            adminPinInput.value = '';
+                            adminPinInput.focus();
+                        }
+                    }
+                });
+            }
+
+            // حفظ تعديلات بيانات الحفل والصوت سحابياً
+            const adminSettingsForm = document.getElementById('admin-settings-form');
+            const settingsSavedAlert = document.getElementById('settings-saved-alert');
+
+            if (adminSettingsForm) {
+                adminSettingsForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    try {
+                        eventSettings.datetime = document.getElementById('input-datetime').value || eventSettings.datetime;
+                        eventSettings.venue = document.getElementById('input-venue').value.trim();
+                        eventSettings.address = document.getElementById('input-address').value.trim();
+                        eventSettings.mapsUrl = document.getElementById('input-maps').value.trim();
+                        eventSettings.audioUrl = document.getElementById('input-audio-url').value.trim();
+                        const newPin = document.getElementById('input-pin').value.trim();
+                        if (newPin) eventSettings.pin = newPin;
+
+                        saveSettingsLocally();
+                        syncSettingsToUI();
+                        await pushCloudSettings();
+
+                        if (isAudioPlaying) {
+                            startBackgroundAudio();
+                        }
+
+                        if (settingsSavedAlert) {
+                            settingsSavedAlert.classList.remove('hidden');
+                            setTimeout(() => settingsSavedAlert.classList.add('hidden'), 4000);
+                        }
+                    } catch (err) {}
+                });
+            }
+
+            // اختيار ملف صوتي محلي من الجهاز
+            const inputAudioFile = document.getElementById('input-audio-file');
+            const audioFileStatus = document.getElementById('audio-file-status');
+
+            if (inputAudioFile) {
+                inputAudioFile.addEventListener('change', (e) => {
+                    try {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+
+                        if (localAudioObjectUrl) {
+                            URL.revokeObjectURL(localAudioObjectUrl);
+                        }
+                        localAudioObjectUrl = URL.createObjectURL(file);
+                        localAudioFileName = file.name;
+
+                        if (audioFileStatus) {
+                            audioFileStatus.textContent = `تم اختيار الملف: "${file.name}" - جاهز للتجربة!`;
+                            audioFileStatus.classList.remove('hidden');
+                        }
+                        updateAudioModeIndicator();
+                        startBackgroundAudio();
+                    } catch (err) {}
+                });
+            }
+
+            const testAudioBtn = document.getElementById('test-audio-btn');
+            if (testAudioBtn) {
+                testAudioBtn.addEventListener('click', () => {
+                    updateAudioModeIndicator();
+                    startBackgroundAudio();
+                });
+            }
+
+            const resetAudioBtn = document.getElementById('reset-audio-btn');
+            if (resetAudioBtn) {
+                resetAudioBtn.addEventListener('click', async () => {
+                    try {
+                        if (localAudioObjectUrl) {
+                            URL.revokeObjectURL(localAudioObjectUrl);
+                            localAudioObjectUrl = '';
+                            localAudioFileName = '';
+                        }
+                        if (inputAudioFile) inputAudioFile.value = '';
+                        const inAudioUrl = document.getElementById('input-audio-url');
+                        if (inAudioUrl) inAudioUrl.value = '';
+                        eventSettings.audioUrl = '';
+                        if (audioFileStatus) audioFileStatus.classList.add('hidden');
+
+                        saveSettingsLocally();
+                        await pushCloudSettings();
+                        updateAudioModeIndicator();
+                        startBackgroundAudio();
+                    } catch (err) {}
+                });
+            }
+
+            function renderAdminGuests() {
+                try {
+                    let totalPeople = 0;
+                    let confirmedDocs = 0;
+                    let declinedDocs = 0;
+
+                    wishesList.forEach(w => {
+                        if (w.status === 'attending') {
+                            confirmedDocs++;
+                            totalPeople += Number(w.count || 1);
+                        } else {
+                            declinedDocs++;
+                        }
+                    });
+
+                    const statPeople = document.getElementById('stat-confirmed-people');
+                    const statDocs = document.getElementById('stat-confirmed-docs');
+                    const statDeclined = document.getElementById('stat-declined-docs');
+                    const tabCount = document.getElementById('admin-tab-count');
+
+                    if (statPeople) statPeople.textContent = totalPeople;
+                    if (statDocs) statDocs.textContent = confirmedDocs;
+                    if (statDeclined) statDeclined.textContent = declinedDocs;
+                    if (tabCount) tabCount.textContent = wishesList.length;
+
+                    const listContainer = document.getElementById('admin-wishes-list');
+                    if (!listContainer) return;
+
+                    if (wishesList.length === 0) {
+                        listContainer.innerHTML = `<p class="text-center text-xs text-charcoal/50 py-6">لا توجد ردود مسجلة حالياً.</p>`;
+                        return;
+                    }
+
+                    listContainer.innerHTML = wishesList.map(w => `
+                        <div class="bg-cream/85 border border-gold/30 rounded-xl p-3.5 flex items-start justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-bold text-sm text-charcoal">${escapeHTML(w.name)}</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${w.status === 'attending' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                        ${w.status === 'attending' ? `حاضر (${w.count || 1} أفراد)` : 'معتذر'}
+                                    </span>
+                                </div>
+                                <p class="text-xs text-charcoal/80">${escapeHTML(w.message)}</p>
+                            </div>
+                            <button type="button" data-id="${w.id}" title="حذف الرسالة" class="delete-wish-btn w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs pointer-events-none"></i>
+                            </button>
+                        </div>
+                    `).join('');
+
+                    document.querySelectorAll('.delete-wish-btn').forEach(btn => {
+                        btn.addEventListener('click', async (e) => {
+                            const targetId = e.currentTarget.getAttribute('data-id');
+                            wishesList = wishesList.filter(item => item.id !== targetId);
+                            saveWishesLocally();
+                            renderWishesWall();
+                            renderAdminGuests();
+                            await deleteWishFromCloud(targetId);
+                        });
+                    });
+                } catch (err) {}
+            }
+
+            const refreshGuestsBtn = document.getElementById('refresh-guests-btn');
+            if (refreshGuestsBtn) {
+                refreshGuestsBtn.addEventListener('click', () => {
+                    fetchCloudWishes();
+                });
+            }
+
+            const copyGuestsBtn = document.getElementById('copy-guests-btn');
+            if (copyGuestsBtn) {
+                copyGuestsBtn.addEventListener('click', () => {
+                    try {
+                        const confirmed = wishesList.filter(w => w.status === 'attending');
+                        const lines = confirmed.map((w, idx) => `${idx + 1}. ${w.name} (${w.count || 1} أفراد)`).join('\n');
+                        const fullText = `قائمة المؤكدين لحضور خطوبة عمر وحبيبة:\n\n${lines || 'لا يوجد حضور مؤكد بعد'}`;
+
+                        const tempArea = document.createElement('textarea');
+                        tempArea.value = fullText;
+                        document.body.appendChild(tempArea);
+                        tempArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempArea);
+
+                        const feedback = document.getElementById('copy-guests-feedback');
+                        if (feedback) {
+                            feedback.classList.remove('hidden');
+                            setTimeout(() => feedback.classList.add('hidden'), 3500);
+                        }
+                    } catch (err) {}
+                });
+            }
+
+            const generateShareBtn = document.getElementById('generate-share-link-btn');
+            if (generateShareBtn) {
+                generateShareBtn.addEventListener('click', () => {
+                    try {
+                        const shareUrl = window.location.href.split('?')[0];
+                        const outputInput = document.getElementById('share-link-output');
+                        if (outputInput) {
+                            outputInput.value = shareUrl;
+                            outputInput.select();
+                            document.execCommand('copy');
+                        }
+
+                        const copiedMsg = document.getElementById('share-link-copied-msg');
+                        if (copiedMsg) {
+                            copiedMsg.classList.remove('hidden');
+                            setTimeout(() => copiedMsg.classList.add('hidden'), 4500);
+                        }
+                    } catch (err) {}
+                });
+            }
+
+            /* -----------------------------------------------------------------
+10. حركات الظهور عند التمرير وخلفية الجزيئات الذهبية
+            ----------------------------------------------------------------- */
+            function revealVisibleElements() {
+                try {
+                    const elements = document.querySelectorAll('.fade-up');
+                    const triggerBottom = window.innerHeight - 40;
+                    elements.forEach(el => {
+                        if (el.getBoundingClientRect().top < triggerBottom) {
+                            el.classList.add('visible');
+                        }
+                    });
+                } catch (e) {}
+            }
+            window.addEventListener('scroll', revealVisibleElements);
+
+            try {
+                const canvas = document.getElementById('sparkle-canvas');
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    let sparkles = [];
+
+                    function resizeSparkleCanvas() {
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+                    }
+                    window.addEventListener('resize', resizeSparkleCanvas);
+                    resizeSparkleCanvas();
+
+                    class Sparkle {
+                        constructor() { this.reset(true); }
+                        reset(init = false) {
+                            this.x = Math.random() * canvas.width;
+                            this.y = init ? Math.random() * canvas.height : -15;
+                            this.radius = Math.random() * 2.8 + 1.2;
+                            this.speedY = Math.random() * 0.5 + 0.2;
+                            this.speedX = (Math.random() - 0.5) * 0.4;
+                            this.alpha = Math.random() * 0.5 + 0.2;
+                        }
+                        update() {
+                            this.y += this.speedY;
+                            this.x += this.speedX;
+                            if (this.y > canvas.height + 15) this.reset();
+                        }
+                        draw() {
+                            ctx.save();
+                            ctx.globalAlpha = this.alpha;
+                            ctx.fillStyle = '#C5A059';
+                            ctx.beginPath();
+                            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+                    }
+
+                    const count = window.innerWidth < 640 ? 25 : 45;
+                    for (let i = 0; i < count; i++) sparkles.push(new Sparkle());
+
+                    function animateSparkles() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        sparkles.forEach(s => { s.update(); s.draw(); });
+                        requestAnimationFrame(animateSparkles);
+                    }
+                    animateSparkles();
+                }
+            } catch (e) {}
+
+            // تشغيل التهيئة الأولية وجلب البيانات من Firebase
+            loadLocalCache();
+            syncSettingsToUI();
+            renderWishesWall();
+            fetchCloudSettings();
+            fetchCloudWishes();
+
+            // تحديث تلقائي للتهاني كل 20 ثانية
+            setInterval(fetchCloudWishes, 20000);
+        })();
+    </script>
+</body>
+</html>
