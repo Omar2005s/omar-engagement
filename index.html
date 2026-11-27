@@ -314,7 +314,54 @@
             </div>
         </section>
 
-        <!-- 3. قسم تأكيد الحضور وحائط التهاني -->
+        <!-- 3. معرض "شريط ذكرياتنا الباقية" (4 صور) -->
+        <section class="fade-up text-center space-y-6">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-blush-600">لحظات لا تُنسى</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum mt-1">شريط ذكرياتنا الباقية</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blush-400 to-gold-bright mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-4xl mx-auto">
+                <div class="group relative overflow-hidden rounded-[1.75rem] border-2 border-blush-200 shadow-md bg-white hover:border-blush-400 hover:shadow-joy transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-[3/4] overflow-hidden bg-blush-50">
+                        <img id="story-img-1" src="couple.jpg" alt="ذكريات عمر وحبيبة" class="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/80 to-transparent p-3.5 text-white text-center">
+                        <span class="font-amiri text-base font-bold">الحب الأول والبريء</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[1.75rem] border-2 border-gold-light shadow-md bg-white hover:border-gold-bright hover:shadow-joy transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-[3/4] overflow-hidden bg-blush-50">
+                        <img id="story-img-2" src="story1.jpg" alt="ذكريات عمر وحبيبة" class="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/80 to-transparent p-3.5 text-white text-center">
+                        <span class="font-amiri text-base font-bold">معاً في كل خطوة</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[1.75rem] border-2 border-blush-200 shadow-md bg-white hover:border-blush-400 hover:shadow-joy transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-[3/4] overflow-hidden bg-blush-50">
+                        <img id="story-img-3" src="story2.jpg" alt="ذكريات عمر وحبيبة" class="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/80 to-transparent p-3.5 text-white text-center">
+                        <span class="font-amiri text-base font-bold">ضحكات تملأ العمر</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-[1.75rem] border-2 border-gold-light shadow-md bg-white hover:border-gold-bright hover:shadow-joy transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-[3/4] overflow-hidden bg-blush-50">
+                        <img id="story-img-4" src="story3.jpg" alt="ذكريات عمر وحبيبة" class="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/80 to-transparent p-3.5 text-white text-center">
+                        <span class="font-amiri text-base font-bold">بداية أجمل حكاية</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم تأكيد الحضور وحائط التهاني -->
         <section class="fade-up space-y-10">
             <div class="bg-white/90 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-10">
                 <div class="text-center mb-8">
@@ -400,7 +447,7 @@
         </footer>
     </main>
 
-    <!-- 4. لوحة تحكم العروسين الشاملة -->
+    <!-- 5. لوحة تحكم العروسين الشاملة -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/60 backdrop-blur-sm p-4">
         <div class="bg-pearl rounded-3xl border border-blush-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
             
@@ -411,7 +458,7 @@
                     </div>
                     <div>
                         <h3 class="font-amiri text-xl sm:text-2xl font-bold text-plum">لوحة تحكم العروسين</h3>
-                        <p class="text-[11px] text-plum/65">تعديل بيانات الحفل والصورة والصوت وإدارة الحضور</p>
+                        <p class="text-[11px] text-plum/65">تعديل بيانات الحفل والصور والصوت وإدارة الحضور</p>
                     </div>
                 </div>
                 <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-full bg-white text-plum/70 hover:text-blush-600 hover:bg-blush-100 flex items-center justify-center transition-colors cursor-pointer">
@@ -449,7 +496,7 @@
                     </button>
                 </div>
 
-                <!-- التبويب الأول: تعديل بيانات الحفل والصوت -->
+                <!-- التبويب الأول: تعديل بيانات الحفل والصوت والذكريات -->
                 <div id="tab-panel-settings" class="space-y-5">
                     <form id="admin-settings-form" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -469,8 +516,23 @@
                                 <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
                             </div>
                             <div>
-                                <label for="input-photo" class="block text-xs font-bold text-plum mb-1">اسم أو رابط صورة العروسين</label>
+                                <label for="input-photo" class="block text-xs font-bold text-plum mb-1">صورة العروسين الرئيسية</label>
                                 <input type="text" id="input-photo" placeholder="couple.jpg" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm text-left focus:outline-none focus:border-blush-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label for="input-story1" class="block text-xs font-bold text-plum mb-1">صورة الذكرى ١</label>
+                                <input type="text" id="input-story1" placeholder="story1.jpg" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
+                            </div>
+                            <div>
+                                <label for="input-story2" class="block text-xs font-bold text-plum mb-1">صورة الذكرى ٢</label>
+                                <input type="text" id="input-story2" placeholder="story2.jpg" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
+                            </div>
+                            <div>
+                                <label for="input-story3" class="block text-xs font-bold text-plum mb-1">صورة الذكرى ٣</label>
+                                <input type="text" id="input-story3" placeholder="story3.jpg" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
                             </div>
                         </div>
 
@@ -493,19 +555,19 @@
                                     <span>إعدادات الصوت والموسيقى</span>
                                 </span>
                                 <span id="audio-mode-badge" class="text-[11px] bg-white text-blush-600 border border-blush-200 px-2.5 py-0.5 rounded-full font-bold">
-                                    الوضع الحالي: البيانو الافتراضي
+                                    الوضع الحالي: song.mp3
                                 </span>
                             </div>
 
                             <div>
-                                <label for="input-audio-url" class="block text-[11px] font-bold text-plum/80 mb-1">رابط ملف صوتي مباشر أو اسم الملف المرفوع على GitHub (مثل: song.mp3)</label>
-                                <input type="text" id="input-audio-url" placeholder="مثال: song.mp3 أو https://files.catbox.moe/xxxx.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
+                                <label for="input-audio-url" class="block text-[11px] font-bold text-plum/80 mb-1">اسم ملف الأغنية المرفوع على GitHub (الافتراضي: song.mp3) أو رابط مباشر</label>
+                                <input type="text" id="input-audio-url" placeholder="song.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2 pt-1">
                                 <label for="input-audio-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-blush-100 text-plum border border-blush-200 text-xs font-bold cursor-pointer transition-colors">
                                     <i class="fa-solid fa-folder-open text-blush-600"></i>
-                                    <span>اختيار ملف صوتي صغير (أقل من 2 ميجا)</span>
+                                    <span>اختيار ملف صوتي (حتى 6 ميجا)</span>
                                 </label>
                                 <input type="file" id="input-audio-file" accept="audio/*" class="hidden">
 
@@ -604,8 +666,8 @@
             const FIREBASE_DB_URL = "https://omar-habiba-default-rtdb.europe-west1.firebasedatabase.app";
 
             const STORAGE_KEYS = {
-                SETTINGS: 'omar_habiba_event_settings_v5',
-                WISHES: 'omar_habiba_rsvp_wishes_v5'
+                SETTINGS: 'omar_habiba_event_settings_v7',
+                WISHES: 'omar_habiba_rsvp_wishes_v7'
             };
 
             const DEFAULT_SETTINGS = {
@@ -614,7 +676,10 @@
                 address: 'شارع النيل، بجوار فندق فورسيزونز',
                 mapsUrl: 'https://maps.google.com/?q=Cairo,Egypt',
                 photoUrl: 'couple.jpg',
-                audioUrl: '',
+                story1Url: 'story1.jpg',
+                story2Url: 'story2.jpg',
+                story3Url: 'story3.jpg',
+                audioUrl: 'song.mp3',
                 pin: '2026'
             };
 
@@ -634,6 +699,8 @@
                         const data = await res.json();
                         if (data && typeof data === 'object') {
                             eventSettings = { ...eventSettings, ...data };
+                            if (!eventSettings.audioUrl) eventSettings.audioUrl = 'song.mp3';
+                            if (!eventSettings.story3Url) eventSettings.story3Url = 'story3.jpg';
                             saveSettingsLocally();
                             syncSettingsToUI();
                         }
@@ -752,9 +819,9 @@
                     if (src.startsWith('data:audio')) {
                         badge.textContent = 'الوضع الحالي: ملف صوتي محفوظ سحابياً';
                     } else if (src !== '') {
-                        badge.textContent = 'الوضع الحالي: رابط/ملف صوتي مخصص';
+                        badge.textContent = `الوضع الحالي: ${src}`;
                     } else if (tempSessionAudioUrl) {
-                        badge.textContent = 'الوضع الحالي: معاينة مؤقتة (لن تثبت بعد الرفرش)';
+                        badge.textContent = 'الوضع الحالي: معاينة مؤقتة';
                     } else {
                         badge.textContent = 'الوضع الحالي: البيانو الافتراضي';
                     }
@@ -771,9 +838,19 @@
                     document.getElementById('ui-map-link').href = eventSettings.mapsUrl || 'https://maps.google.com';
 
                     const photoSrc = (eventSettings.photoUrl || 'couple.jpg').trim();
+                    const story1Src = (eventSettings.story1Url || 'story1.jpg').trim();
+                    const story2Src = (eventSettings.story2Url || 'story2.jpg').trim();
+                    const story3Src = (eventSettings.story3Url || 'story3.jpg').trim();
+
                     const heroImg = document.getElementById('hero-couple-img');
                     const envImg = document.getElementById('envelope-couple-img');
                     const heroWrapper = document.getElementById('hero-photo-wrapper');
+                    
+                    const storyMainImg = document.getElementById('story-img-1');
+                    const story1Img = document.getElementById('story-img-2');
+                    const story2Img = document.getElementById('story-img-3');
+                    const story3Img = document.getElementById('story-img-4');
+
                     if (heroImg && photoSrc) {
                         heroImg.src = photoSrc;
                         if (heroWrapper) heroWrapper.style.display = 'block';
@@ -782,16 +859,23 @@
                         envImg.src = photoSrc;
                         envImg.style.display = 'block';
                     }
+                    if (storyMainImg && photoSrc) storyMainImg.src = photoSrc;
+                    if (story1Img && story1Src) story1Img.src = story1Src;
+                    if (story2Img && story2Src) story2Img.src = story2Src;
+                    if (story3Img && story3Src) story3Img.src = story3Src;
 
                     document.getElementById('input-datetime').value = eventSettings.datetime;
                     document.getElementById('input-venue').value = eventSettings.venue;
                     document.getElementById('input-address').value = eventSettings.address;
                     document.getElementById('input-photo').value = photoSrc;
+                    document.getElementById('input-story1').value = story1Src;
+                    document.getElementById('input-story2').value = story2Src;
+                    document.getElementById('input-story3').value = story3Src;
                     document.getElementById('input-maps').value = eventSettings.mapsUrl;
                     document.getElementById('input-audio-url').value =
                         (eventSettings.audioUrl && eventSettings.audioUrl.startsWith('data:audio'))
                             ? '[ملف صوتي محفوظ سحابياً]'
-                            : (eventSettings.audioUrl || '');
+                            : (eventSettings.audioUrl || 'song.mp3');
                     document.getElementById('input-pin').value = eventSettings.pin;
 
                     updateAudioModeIndicator();
@@ -893,7 +977,7 @@
                             customBgAudio.src = customSource;
                             customBgAudio.setAttribute('data-src', customSource);
                         }
-                        customBgAudio.volume = 0.7;
+                        customBgAudio.volume = 0.75;
                         isAudioPlaying = true;
                         if (audioIcon) audioIcon.className = 'fa-solid fa-volume-high text-lg';
 
@@ -1121,7 +1205,7 @@
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
 
-                if (file.size <= 2 * 1024 * 1024) {
+                if (file.size <= 6 * 1024 * 1024) {
                     const reader = new FileReader();
                     reader.onload = function (ev) {
                         const base64Audio = ev.target.result;
@@ -1129,7 +1213,7 @@
                         tempSessionAudioUrl = '';
                         document.getElementById('input-audio-url').value = '[ملف صوتي محفوظ سحابياً]';
                         audioFileStatus.className = 'text-[11px] font-bold text-emerald-700';
-                        audioFileStatus.textContent = `تم تجهيز "${file.name}" للحفظ الدائم! اضغط على "حفظ التعديلات ونشرها للجميع" بالأسفل لتثبيته.`;
+                        audioFileStatus.textContent = `تم تجهيز "${file.name}" (${(file.size / (1024 * 1024)).toFixed(1)} ميجا) للحفظ الدائم! اضغط على "حفظ التعديلات ونشرها للجميع" بالأسفل.`;
                         audioFileStatus.classList.remove('hidden');
                         updateAudioModeIndicator();
                         startBackgroundAudio();
@@ -1139,7 +1223,7 @@
                     if (tempSessionAudioUrl) URL.revokeObjectURL(tempSessionAudioUrl);
                     tempSessionAudioUrl = URL.createObjectURL(file);
                     audioFileStatus.className = 'text-[11px] font-bold text-amber-700 bg-amber-50 p-2 rounded-lg border border-amber-200';
-                    audioFileStatus.textContent = `تنبيه: حجم الملف (${(file.size / (1024 * 1024)).toFixed(1)} ميجا) كبير على الحفظ المباشر وسيختفي بعد الرفرش. لتثبيته دائماً للجميع، ارفع الملف في مستودع GitHub واكتب اسمه في الخانة أعلاه (مثل: song.mp3) ثم اضغط حفظ.`;
+                    audioFileStatus.textContent = `حجم الملف كبير؛ ارفعه في مستودع GitHub باسم song.mp3 واكتب song.mp3 في الخانة أعلاه ثم اضغط حفظ.`;
                     audioFileStatus.classList.remove('hidden');
                     updateAudioModeIndicator();
                     startBackgroundAudio();
@@ -1156,11 +1240,14 @@
                 eventSettings.venue = document.getElementById('input-venue').value.trim();
                 eventSettings.address = document.getElementById('input-address').value.trim();
                 eventSettings.photoUrl = document.getElementById('input-photo').value.trim() || 'couple.jpg';
+                eventSettings.story1Url = document.getElementById('input-story1').value.trim() || 'story1.jpg';
+                eventSettings.story2Url = document.getElementById('input-story2').value.trim() || 'story2.jpg';
+                eventSettings.story3Url = document.getElementById('input-story3').value.trim() || 'story3.jpg';
                 eventSettings.mapsUrl = document.getElementById('input-maps').value.trim();
 
                 const rawAudioInput = document.getElementById('input-audio-url').value.trim();
                 if (rawAudioInput !== '[ملف صوتي محفوظ سحابياً]') {
-                    eventSettings.audioUrl = rawAudioInput;
+                    eventSettings.audioUrl = rawAudioInput || 'song.mp3';
                     tempSessionAudioUrl = '';
                 }
 
@@ -1175,7 +1262,7 @@
 
                 const alertEl = document.getElementById('settings-saved-alert');
                 alertEl.textContent = pushed
-                    ? '✓ تم حفظ التعديلات والصورة والصوت في قاعدة البيانات السحابية بنجاح!'
+                    ? '✓ تم حفظ التعديلات والصور والأغنية في قاعدة البيانات السحابية بنجاح!'
                     : '✓ تم حفظ التعديلات محلياً!';
                 alertEl.classList.remove('hidden');
                 setTimeout(() => alertEl.classList.add('hidden'), 4500);
