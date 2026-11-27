@@ -57,19 +57,13 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
         body {
             background: linear-gradient(135deg, #FFF5F7 0%, #FFFDFB 45%, #FFF8F1 100%);
             color: #3B232D;
             font-family: 'Tajawal', sans-serif;
             overflow-x: hidden;
         }
-
-        /* =================================================================
-           شاشة البداية والظرف التفاعلي المبهج
-        ================================================================= */
         #envelope-overlay {
             transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s ease;
         }
@@ -78,29 +72,17 @@
             visibility: hidden;
             pointer-events: none;
         }
-
-        .envelope-container {
-            perspective: 1200px;
-            cursor: pointer;
-        }
+        .envelope-container { perspective: 1200px; cursor: pointer; }
         .envelope-flap {
             transform-origin: top center;
             transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
             clip-path: polygon(0 0, 100% 0, 50% 58%);
             z-index: 20;
         }
-        .envelope-container.is-open .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 5;
-        }
-        .envelope-letter {
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
-        }
-        .envelope-container.is-open .envelope-letter {
-            transform: translateY(-68px);
-        }
+        .envelope-container.is-open .envelope-flap { transform: rotateX(180deg); z-index: 5; }
+        .envelope-letter { transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s; }
+        .envelope-container.is-open .envelope-letter { transform: translateY(-72px); }
 
-        /* نبض الختم الوردي الذهبي */
         @keyframes roseSealPulse {
             0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 12px 28px rgba(225, 29, 72, 0.35); }
             50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 16px 36px rgba(245, 158, 11, 0.5); }
@@ -109,58 +91,44 @@
             animation: roseSealPulse 2.4s infinite ease-in-out;
             background: linear-gradient(135deg, #FB7185 0%, #E11D48 60%, #BE123C 100%);
         }
-
-        /* تدرج النص المبهج للأسماء */
         .joy-text-gradient {
             background: linear-gradient(135deg, #E11D48 0%, #F59E0B 50%, #D97706 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        /* حركة نبض خفيفة للقلب */
         @keyframes heartBeat {
             0%, 100% { transform: scale(1); }
             25% { transform: scale(1.18); }
             50% { transform: scale(1); }
             75% { transform: scale(1.12); }
         }
-        .heart-beat {
-            display: inline-block;
-            animation: heartBeat 2s infinite ease-in-out;
+        .heart-beat { display: inline-block; animation: heartBeat 2s infinite ease-in-out; }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .couple-photo-frame {
+            animation: gentleFloat 4.5s ease-in-out infinite;
         }
 
-        /* حركات الظهور الناعمة */
         .fade-up {
             opacity: 0;
             transform: translateY(25px);
             transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* شريط التمرير المخصص */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFF5F7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(to bottom, #FB7185, #F59E0B);
-            border-radius: 9999px;
-        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF5F7; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #FB7185, #F59E0B); border-radius: 9999px; }
     </style>
 </head>
 <body class="relative antialiased selection:bg-blush-200 selection:text-plum">
 
-    <!-- خلفية القلوب والنجوم المتطايرة المبهجة -->
+    <!-- خلفية القلوب والنجوم المتطايرة -->
     <canvas id="sparkle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- =====================================================================
-1. شاشة البداية: الظرف التفاعلي المبهج بختم (ع & ح)
-    ====================================================================== -->
+    <!-- 1. شاشة البداية: الظرف التفاعلي -->
     <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-blush-100 via-pearl to-peach-100 px-4 select-none">
         <div class="text-center mb-6 space-y-2">
             <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 text-blush-600 text-xs font-bold shadow-sm">
@@ -170,25 +138,16 @@
             <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum">عمر &amp; حبيبة</h2>
         </div>
 
-        <!-- مجسم الظرف التفاعلي -->
         <div id="envelope-box" class="envelope-container relative w-full max-w-[340px] sm:max-w-[400px] h-[230px] sm:h-[260px] mx-auto my-4">
-            <!-- جسم الظرف الخلفي -->
             <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-blush-100 to-peach-100 border-2 border-blush-200 shadow-joy"></div>
-
-            <!-- بطاقة الدعوة الداخلية -->
-            <div class="envelope-letter absolute inset-x-4 top-4 bottom-4 rounded-2xl bg-white border border-gold-light shadow-md flex flex-col items-center justify-center p-4 text-center z-10">
-                <p class="font-amiri text-gold-dark text-lg sm:text-xl font-bold">بكل الحب والبهجة ندعوكم</p>
-                <p class="font-amiri text-2xl sm:text-3xl text-blush-600 font-bold mt-1">عمر &amp; حبيبة</p>
-                <span class="text-[11px] text-plum/65 mt-2">تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحتنا</span>
+            <div class="envelope-letter absolute inset-x-4 top-4 bottom-4 rounded-2xl bg-white border border-gold-light shadow-md flex flex-col items-center justify-center p-3 text-center z-10">
+                <img id="envelope-couple-img" src="couple.jpg" alt="عمر وحبيبة" onerror="this.style.display='none'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover object-top border-2 border-gold-light shadow-sm mb-1.5">
+                <p class="font-amiri text-gold-dark text-base sm:text-lg font-bold">بكل الحب والبهجة ندعوكم</p>
+                <p class="font-amiri text-xl sm:text-2xl text-blush-600 font-bold">عمر &amp; حبيبة</p>
+                <span class="text-[10px] text-plum/65 mt-1">تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحتنا</span>
             </div>
-
-            <!-- الجيب الأمامي للظرف -->
             <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-blush-200/80 via-blush-50/90 to-transparent border-b-2 border-x-2 border-blush-200 z-15 pointer-events-none" style="clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%);"></div>
-
-            <!-- غطاء الظرف العلوي (Flap) -->
             <div class="envelope-flap absolute inset-0 rounded-t-3xl bg-gradient-to-b from-peach-100 to-blush-100 border-t-2 border-blush-200 shadow-sm"></div>
-
-            <!-- الختم الوردي المتوهج -->
             <div class="wax-seal absolute top-[54%] left-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-gold-light flex flex-col items-center justify-center text-white z-30">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-white/70 flex items-center justify-center">
                     <span class="font-amiri text-xl sm:text-2xl font-bold text-white tracking-wide">ع &amp; ح</span>
@@ -205,9 +164,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         زر التحكم العائم بالصوت وعنصر الصوت المخصص
-    ====================================================================== -->
+    <!-- زر التحكم العائم بالصوت -->
     <audio id="custom-bg-audio" loop preload="auto" class="hidden"></audio>
     <div class="fixed bottom-5 left-5 z-40">
         <button id="audio-toggle-btn" type="button" title="تشغيل / كتم الموسيقى" class="w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-blush-200 text-blush-600 shadow-joy flex items-center justify-center hover:bg-gradient-to-r hover:from-blush-500 hover:to-gold-bright hover:text-white transition-all duration-300 cursor-pointer">
@@ -215,19 +172,13 @@
         </button>
     </div>
 
-    <!-- =====================================================================
-2. محتوى صفحة الدعوة الرئيسي
-    ====================================================================== -->
+    <!-- 2. محتوى صفحة الدعوة الرئيسي -->
     <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 sm:space-y-20">
 
-        <!-- البطاقة الافتتاحية المبهجة (الآية القرآنية وأسماء العروسين) -->
         <section class="fade-up relative bg-white/85 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-12 lg:p-16 text-center overflow-hidden">
-            
-            <!-- إضاءات لونية ناعمة في الخلفية -->
             <div class="absolute -top-24 -right-24 w-64 h-64 bg-blush-100/70 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-peach-100/80 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- زخارف الزوايا الذهبية الوردية -->
             <svg class="absolute top-3 right-3 w-20 h-20 sm:w-28 sm:h-28 text-blush-400/45 pointer-events-none" viewBox="0 0 100 100" fill="none">
                 <path d="M95 5 C60 5, 35 20, 20 45 C10 62, 5 80, 5 95" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M95 18 C68 18, 48 30, 35 50 C26 65, 20 80, 18 95" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
@@ -247,8 +198,7 @@
                 <circle cx="85" cy="15" r="3" fill="#F59E0B"/>
             </svg>
 
-            <!-- الآية القرآنية المباركة -->
-            <div class="relative z-10 max-w-2xl mx-auto mb-8">
+            <div class="relative z-10 max-w-2xl mx-auto mb-6">
                 <p class="font-amiri text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-gold-dark font-bold">
                     ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
                 </p>
@@ -259,16 +209,24 @@
                 </div>
             </div>
 
-            <span class="relative z-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blush-50 to-peach-50 border border-blush-200 text-blush-600 font-bold text-xs sm:text-sm tracking-wide mb-4 shadow-sm">
+            <span class="relative z-10 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blush-50 to-peach-50 border border-blush-200 text-blush-600 font-bold text-xs sm:text-sm tracking-wide mb-5 shadow-sm">
                 <i class="fa-solid fa-ring text-gold-bright"></i>
                 <span>دعوة حفل خطوبة</span>
             </span>
 
-            <!-- أسماء العروسين بخط مزخرف كبير -->
-            <div class="relative my-6 sm:my-10 py-6 px-4">
-                <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-blush-200/80 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-                <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-dashed border-gold-bright/50 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+            <!-- إطار صورة العروسين الأنيق -->
+            <div id="hero-photo-wrapper" class="relative z-10 mx-auto my-4 w-44 h-44 sm:w-56 sm:h-56 couple-photo-frame">
+                <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-blush-400 via-gold-bright to-blush-200 opacity-75 blur-sm"></div>
+                <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-blush-400 via-gold-light to-blush-500 shadow-joy">
+                    <img id="hero-couple-img" src="couple.jpg" alt="عمر وحبيبة" onerror="document.getElementById('hero-photo-wrapper').style.display='none'" class="w-full h-full rounded-full object-cover object-top bg-white">
+                </div>
+                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white px-3.5 py-0.5 rounded-full border border-blush-200 shadow-sm flex items-center gap-1">
+                    <i class="fa-solid fa-heart text-blush-500 text-xs heart-beat"></i>
+                    <span class="font-amiri text-xs font-bold text-plum">ع &amp; ح</span>
+                </div>
+            </div>
 
+            <div class="relative my-4 sm:my-7 py-3 px-4">
                 <h1 class="relative z-10 font-amiri text-5xl sm:text-7xl lg:text-8xl font-bold leading-tight">
                     <span class="block sm:inline joy-text-gradient">عمر</span>
                     <span class="block sm:inline font-amiri italic text-3xl sm:text-5xl text-blush-500 mx-2 sm:mx-5 my-1 sm:my-0">&amp;</span>
@@ -281,7 +239,7 @@
             </p>
         </section>
 
-        <!-- العداد التنازلي الحي المبهج (Countdown) -->
+        <!-- العداد التنازلي الحي -->
         <section class="fade-up text-center space-y-6">
             <div>
                 <span class="text-xs font-bold tracking-widest text-blush-600">العد التنازلي للفرحة</span>
@@ -308,7 +266,7 @@
             </div>
         </section>
 
-        <!-- بطاقة تفاصيل الحفل (التاريخ، الساعة، القاعة، الخريطة، التقويم) -->
+        <!-- بطاقة تفاصيل الحفل -->
         <section class="fade-up bg-white/90 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-10">
             <div class="text-center mb-8">
                 <span class="text-xs font-bold tracking-widest text-blush-600">الموعد والمكان</span>
@@ -317,7 +275,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- التاريخ -->
                 <div class="bg-gradient-to-b from-blush-50/80 to-white rounded-2xl p-6 border border-blush-200/70 text-center flex flex-col items-center justify-center hover:border-blush-400 transition-colors">
                     <div class="w-12 h-12 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center mb-3.5 shadow-sm">
                         <i class="fa-regular fa-calendar-check text-xl"></i>
@@ -326,7 +283,6 @@
                     <p id="ui-date" class="font-amiri text-xl sm:text-2xl text-blush-600 font-bold">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
                 </div>
 
-                <!-- الساعة -->
                 <div class="bg-gradient-to-b from-peach-50/80 to-white rounded-2xl p-6 border border-peach-300/60 text-center flex flex-col items-center justify-center hover:border-gold-bright transition-colors">
                     <div class="w-12 h-12 rounded-full bg-peach-100 text-gold-dark flex items-center justify-center mb-3.5 shadow-sm">
                         <i class="fa-regular fa-clock text-xl"></i>
@@ -335,7 +291,6 @@
                     <p id="ui-time" class="font-amiri text-xl sm:text-2xl text-gold-dark font-bold">٧:٠٠ مساءً</p>
                 </div>
 
-                <!-- المكان -->
                 <div class="bg-gradient-to-b from-blush-50/80 to-white rounded-2xl p-6 border border-blush-200/70 text-center flex flex-col items-center justify-center hover:border-blush-400 transition-colors">
                     <div class="w-12 h-12 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center mb-3.5 shadow-sm">
                         <i class="fa-solid fa-location-dot text-xl"></i>
@@ -346,7 +301,6 @@
                 </div>
             </div>
 
-            <!-- أزرار الخريطة وإضافة للتقويم -->
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a id="ui-map-link" href="https://maps.google.com/?q=Cairo,Egypt" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-gold-bright text-white font-bold shadow-md hover:shadow-rose-glow transform hover:-translate-y-0.5 transition-all duration-300">
                     <i class="fa-solid fa-map-location-dot"></i>
@@ -360,9 +314,7 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-3. قسم تأكيد الحضور وحائط التهاني (RSVP & Guestbook)
-        ====================================================================== -->
+        <!-- 3. قسم تأكيد الحضور وحائط التهاني -->
         <section class="fade-up space-y-10">
             <div class="bg-white/90 backdrop-blur-md rounded-[2rem] border border-blush-200/80 shadow-joy p-6 sm:p-10">
                 <div class="text-center mb-8">
@@ -410,14 +362,12 @@
                     </button>
                 </form>
 
-                <!-- رسالة شكر أنيقة عند الإرسال -->
                 <div id="rsvp-thankyou-toast" class="hidden max-w-xl mx-auto mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm text-center font-bold shadow-sm">
                     <i class="fa-solid fa-circle-check text-emerald-600 ml-1.5"></i>
                     شكراً لمشاركتنا فرحتنا! تم تسجيل ردك وإضافة تهنئتك في حائط التهاني بنجاح.
                 </div>
             </div>
 
-            <!-- حائط التهاني -->
             <div class="space-y-5">
                 <div class="flex items-center justify-between px-2 flex-wrap gap-2">
                     <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-plum flex items-center gap-2">
@@ -433,9 +383,7 @@
                     </div>
                 </div>
 
-                <div id="wishes-wall" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- تُعرض التهاني هنا تلقائياً -->
-                </div>
+                <div id="wishes-wall" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
         </section>
 
@@ -452,13 +400,10 @@
         </footer>
     </main>
 
-    <!-- =====================================================================
-4. لوحة تحكم العروسين الشاملة (Modal)
-    ====================================================================== -->
+    <!-- 4. لوحة تحكم العروسين الشاملة -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/60 backdrop-blur-sm p-4">
         <div class="bg-pearl rounded-3xl border border-blush-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
             
-            <!-- رأس النافذة -->
             <div class="px-6 py-4 bg-gradient-to-r from-blush-50 to-peach-50 border-b border-blush-200 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-500 to-gold-bright text-white flex items-center justify-center shadow-sm">
@@ -466,7 +411,7 @@
                     </div>
                     <div>
                         <h3 class="font-amiri text-xl sm:text-2xl font-bold text-plum">لوحة تحكم العروسين</h3>
-                        <p class="text-[11px] text-plum/65">تعديل بيانات الحفل والصوت وإدارة الحضور ومشاركة الرابط</p>
+                        <p class="text-[11px] text-plum/65">تعديل بيانات الحفل والصورة والصوت وإدارة الحضور</p>
                     </div>
                 </div>
                 <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-full bg-white text-plum/70 hover:text-blush-600 hover:bg-blush-100 flex items-center justify-center transition-colors cursor-pointer">
@@ -474,7 +419,6 @@
                 </button>
             </div>
 
-            <!-- شاشة إدخال الرقم السري -->
             <div id="admin-login-screen" class="p-8 text-center space-y-5">
                 <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center mx-auto text-2xl">
                     <i class="fa-solid fa-key"></i>
@@ -492,10 +436,8 @@
                 </form>
             </div>
 
-            <!-- محتوى لوحة التحكم بعد تسجيل الدخول -->
             <div id="admin-dashboard-screen" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
                 
-                <!-- أزرار التبويبات -->
                 <div class="flex bg-blush-50 p-1.5 rounded-2xl border border-blush-200 gap-1">
                     <button type="button" id="tab-btn-settings" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i>
@@ -521,9 +463,15 @@
                             </div>
                         </div>
 
-                        <div>
-                            <label for="input-address" class="block text-xs font-bold text-plum mb-1">العنوان التفصيلي *</label>
-                            <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-address" class="block text-xs font-bold text-plum mb-1">العنوان التفصيلي *</label>
+                                <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
+                            </div>
+                            <div>
+                                <label for="input-photo" class="block text-xs font-bold text-plum mb-1">اسم أو رابط صورة العروسين</label>
+                                <input type="text" id="input-photo" placeholder="couple.jpg" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm text-left focus:outline-none focus:border-blush-500">
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -550,14 +498,14 @@
                             </div>
 
                             <div>
-                                <label for="input-audio-url" class="block text-[11px] font-bold text-plum/80 mb-1">رابط ملف صوتي مباشر (MP3 / WAV / OGG) - يُحفظ سحابياً للجميع</label>
-                                <input type="url" id="input-audio-url" placeholder="https://example.com/song.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
+                                <label for="input-audio-url" class="block text-[11px] font-bold text-plum/80 mb-1">رابط ملف صوتي مباشر أو اسم الملف المرفوع على GitHub (مثل: song.mp3)</label>
+                                <input type="text" id="input-audio-url" placeholder="مثال: song.mp3 أو https://files.catbox.moe/xxxx.mp3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-plum text-xs text-left focus:outline-none focus:border-blush-500">
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2 pt-1">
                                 <label for="input-audio-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-blush-100 text-plum border border-blush-200 text-xs font-bold cursor-pointer transition-colors">
                                     <i class="fa-solid fa-folder-open text-blush-600"></i>
-                                    <span>اختيار ملف صوتي من الجهاز</span>
+                                    <span>اختيار ملف صوتي صغير (أقل من 2 ميجا)</span>
                                 </label>
                                 <input type="file" id="input-audio-file" accept="audio/*" class="hidden">
 
@@ -568,17 +516,17 @@
 
                                 <button type="button" id="reset-audio-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-peach-100 text-plum/80 border border-blush-200 text-xs font-bold transition-colors cursor-pointer">
                                     <i class="fa-solid fa-rotate-left text-gold-dark"></i>
-                                    <span>استعادة موسيقى البيانو الافتراضية</span>
+                                    <span>استعادة البيانو الافتراضي</span>
                                 </button>
                             </div>
-                            <p id="audio-file-status" class="hidden text-[11px] text-emerald-700 font-bold"></p>
+                            <p id="audio-file-status" class="hidden text-[11px] font-bold"></p>
                         </div>
 
                         <div id="settings-saved-alert" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold text-center">
                             <i class="fa-solid fa-circle-check ml-1"></i> تم حفظ التعديلات سحابياً وتحديث صفحة الدعوة للجميع!
                         </div>
 
-                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-blush-500 via-blush-600 to-gold-bright text-white font-bold text-sm shadow-md hover:shadow-rose-glow transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <button type="submit" id="save-settings-btn" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-blush-500 via-blush-600 to-gold-bright text-white font-bold text-sm shadow-md hover:shadow-rose-glow transition-all cursor-pointer flex items-center justify-center gap-2">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                             <span>حفظ التعديلات ونشرها للجميع</span>
                         </button>
@@ -587,7 +535,6 @@
 
                 <!-- التبويب الثاني: إدارة الحضور والتهاني -->
                 <div id="tab-panel-guests" class="hidden space-y-5">
-                    <!-- بطاقات الإحصائيات -->
                     <div class="grid grid-cols-3 gap-3">
                         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-center">
                             <span class="text-xs text-emerald-800 font-bold block">إجمالي الحضور</span>
@@ -606,7 +553,6 @@
                         </div>
                     </div>
 
-                    <!-- قائمة الأسماء وزر النسخ -->
                     <div class="space-y-3">
                         <div class="flex items-center justify-between flex-wrap gap-2">
                             <h5 class="font-bold text-plum text-sm">قائمة المدعوين والتهاني</h5>
@@ -625,9 +571,7 @@
                             تم نسخ قائمة الحضور المؤكدة بنجاح!
                         </p>
 
-                        <div id="admin-wishes-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
-                            <!-- تُعرض العناصر هنا ديناميكياً -->
-                        </div>
+                        <div id="admin-wishes-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
 
@@ -643,9 +587,6 @@
                             <span>نسخ رابط الدعوة</span>
                         </button>
                     </div>
-                    <p class="text-[11px] text-plum/65 leading-relaxed">
-                        جميع التعديلات التي تحفظها من اللوحة تُخزَّن في قاعدة البيانات السحابية وتظهر تلقائياً لكل من يفتح رابط موقعك.
-                    </p>
                     <input type="text" id="share-link-output" readonly dir="ltr" placeholder="اضغط على الزر لنسخ الرابط..." class="w-full px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-xs text-plum/80 text-left focus:outline-none">
                     <p id="share-link-copied-msg" class="hidden text-xs text-emerald-700 font-bold text-center">
                         <i class="fa-solid fa-check ml-1"></i> تم نسخ الرابط إلى الحافظة بنجاح!
@@ -656,21 +597,15 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         كود JavaScript المربوط بـ Firebase Realtime Database
-    ====================================================================== -->
     <script>
         (function () {
             'use strict';
 
-            /* -----------------------------------------------------------------
-1. رابط قاعدة بيانات Firebase الخاص بك
-            ----------------------------------------------------------------- */
             const FIREBASE_DB_URL = "https://omar-habiba-default-rtdb.europe-west1.firebasedatabase.app";
 
             const STORAGE_KEYS = {
-                SETTINGS: 'omar_habiba_event_settings_v3',
-                WISHES: 'omar_habiba_rsvp_wishes_v3'
+                SETTINGS: 'omar_habiba_event_settings_v5',
+                WISHES: 'omar_habiba_rsvp_wishes_v5'
             };
 
             const DEFAULT_SETTINGS = {
@@ -678,6 +613,7 @@
                 venue: 'قاعة اللؤلؤة الملكية - القاهرة',
                 address: 'شارع النيل، بجوار فندق فورسيزونز',
                 mapsUrl: 'https://maps.google.com/?q=Cairo,Egypt',
+                photoUrl: 'couple.jpg',
                 audioUrl: '',
                 pin: '2026'
             };
@@ -685,16 +621,15 @@
             let eventSettings = { ...DEFAULT_SETTINGS };
             let wishesList = [];
             let isAdminAuthenticated = false;
-            let localAudioObjectUrl = '';
-            let localAudioFileName = '';
+            let tempSessionAudioUrl = '';
 
             /* -----------------------------------------------------------------
-2. دوال الاتصال بـ Firebase Realtime Database (REST API)
+               الاتصال بقاعدة بيانات Firebase
             ----------------------------------------------------------------- */
             async function fetchCloudSettings() {
                 if (!FIREBASE_DB_URL) return;
                 try {
-                    const res = await fetch(`${FIREBASE_DB_URL}/settings.json`);
+                    const res = await fetch(`${FIREBASE_DB_URL}/settings.json?t=${Date.now()}`);
                     if (res.ok) {
                         const data = await res.json();
                         if (data && typeof data === 'object') {
@@ -723,17 +658,11 @@
             async function fetchCloudWishes() {
                 if (!FIREBASE_DB_URL) return;
                 try {
-                    const res = await fetch(`${FIREBASE_DB_URL}/wishes.json`);
+                    const res = await fetch(`${FIREBASE_DB_URL}/wishes.json?t=${Date.now()}`);
                     if (res.ok) {
                         const data = await res.json();
-                        const badge = document.getElementById('db-sync-badge');
-                        if (badge) badge.classList.remove('hidden');
-
                         if (data && typeof data === 'object') {
-                            const items = Object.keys(data).map(key => ({
-                                ...data[key],
-                                id: key
-                            }));
+                            const items = Object.keys(data).map(key => ({ ...data[key], id: key }));
                             items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
                             wishesList = items;
                         } else {
@@ -765,15 +694,10 @@
             async function deleteWishFromCloud(wishId) {
                 if (!FIREBASE_DB_URL || !wishId) return;
                 try {
-                    await fetch(`${FIREBASE_DB_URL}/wishes/${encodeURIComponent(wishId)}.json`, {
-                        method: 'DELETE'
-                    });
+                    await fetch(`${FIREBASE_DB_URL}/wishes/${encodeURIComponent(wishId)}.json`, { method: 'DELETE' });
                 } catch (e) {}
             }
 
-            /* -----------------------------------------------------------------
-3. التخزين المحلي الاحتياطي والتهيئة الأولية
-            ----------------------------------------------------------------- */
             function loadLocalCache() {
                 try {
                     const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
@@ -786,15 +710,6 @@
                 } catch (e) {}
 
                 try {
-                    const params = new URLSearchParams(window.location.search);
-                    if (params.get('dt')) eventSettings.datetime = params.get('dt');
-                    if (params.get('venue')) eventSettings.venue = params.get('venue');
-                    if (params.get('addr')) eventSettings.address = params.get('addr');
-                    if (params.get('map')) eventSettings.mapsUrl = params.get('map');
-                    if (params.get('audio')) eventSettings.audioUrl = params.get('audio');
-                } catch (e) {}
-
-                try {
                     const savedWishes = localStorage.getItem(STORAGE_KEYS.WISHES);
                     if (savedWishes) {
                         const parsed = JSON.parse(savedWishes);
@@ -804,15 +719,11 @@
             }
 
             function saveSettingsLocally() {
-                try {
-                    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(eventSettings));
-                } catch (e) {}
+                try { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(eventSettings)); } catch (e) {}
             }
 
             function saveWishesLocally() {
-                try {
-                    localStorage.setItem(STORAGE_KEYS.WISHES, JSON.stringify(wishesList));
-                } catch (e) {}
+                try { localStorage.setItem(STORAGE_KEYS.WISHES, JSON.stringify(wishesList)); } catch (e) {}
             }
 
             function formatArabicDateAndTime(isoString) {
@@ -822,15 +733,10 @@
                         return { dateText: 'الجمعة، ٢٥ ديسمبر ٢٠٢٦', timeText: '٧:٠٠ مساءً' };
                     }
                     const dateText = dateObj.toLocaleDateString('ar-EG', {
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
+                        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
                     });
                     const timeText = dateObj.toLocaleTimeString('ar-EG', {
-                        hour: 'numeric',
-                        minute: '2-digit',
-                        hour12: true
+                        hour: 'numeric', minute: '2-digit', hour12: true
                     });
                     return { dateText, timeText };
                 } catch (e) {
@@ -842,10 +748,13 @@
                 try {
                     const badge = document.getElementById('audio-mode-badge');
                     if (!badge) return;
-                    if (localAudioObjectUrl) {
-                        badge.textContent = `الوضع الحالي: ملف محلي (${localAudioFileName})`;
-                    } else if (eventSettings.audioUrl && eventSettings.audioUrl.trim() !== '') {
-                        badge.textContent = 'الوضع الحالي: رابط صوتي مخصص';
+                    const src = eventSettings.audioUrl ? eventSettings.audioUrl.trim() : '';
+                    if (src.startsWith('data:audio')) {
+                        badge.textContent = 'الوضع الحالي: ملف صوتي محفوظ سحابياً';
+                    } else if (src !== '') {
+                        badge.textContent = 'الوضع الحالي: رابط/ملف صوتي مخصص';
+                    } else if (tempSessionAudioUrl) {
+                        badge.textContent = 'الوضع الحالي: معاينة مؤقتة (لن تثبت بعد الرفرش)';
                     } else {
                         badge.textContent = 'الوضع الحالي: البيانو الافتراضي';
                     }
@@ -855,31 +764,35 @@
             function syncSettingsToUI() {
                 try {
                     const { dateText, timeText } = formatArabicDateAndTime(eventSettings.datetime);
-                    const uiDate = document.getElementById('ui-date');
-                    const uiTime = document.getElementById('ui-time');
-                    const uiVenue = document.getElementById('ui-venue');
-                    const uiAddress = document.getElementById('ui-address');
-                    const uiMapLink = document.getElementById('ui-map-link');
+                    document.getElementById('ui-date').textContent = dateText;
+                    document.getElementById('ui-time').textContent = timeText;
+                    document.getElementById('ui-venue').textContent = eventSettings.venue;
+                    document.getElementById('ui-address').textContent = eventSettings.address;
+                    document.getElementById('ui-map-link').href = eventSettings.mapsUrl || 'https://maps.google.com';
 
-                    if (uiDate) uiDate.textContent = dateText;
-                    if (uiTime) uiTime.textContent = timeText;
-                    if (uiVenue) uiVenue.textContent = eventSettings.venue;
-                    if (uiAddress) uiAddress.textContent = eventSettings.address;
-                    if (uiMapLink) uiMapLink.href = eventSettings.mapsUrl || 'https://maps.google.com';
+                    const photoSrc = (eventSettings.photoUrl || 'couple.jpg').trim();
+                    const heroImg = document.getElementById('hero-couple-img');
+                    const envImg = document.getElementById('envelope-couple-img');
+                    const heroWrapper = document.getElementById('hero-photo-wrapper');
+                    if (heroImg && photoSrc) {
+                        heroImg.src = photoSrc;
+                        if (heroWrapper) heroWrapper.style.display = 'block';
+                    }
+                    if (envImg && photoSrc) {
+                        envImg.src = photoSrc;
+                        envImg.style.display = 'block';
+                    }
 
-                    const inDt = document.getElementById('input-datetime');
-                    const inVenue = document.getElementById('input-venue');
-                    const inAddr = document.getElementById('input-address');
-                    const inMaps = document.getElementById('input-maps');
-                    const inAudio = document.getElementById('input-audio-url');
-                    const inPin = document.getElementById('input-pin');
-
-                    if (inDt) inDt.value = eventSettings.datetime;
-                    if (inVenue) inVenue.value = eventSettings.venue;
-                    if (inAddr) inAddr.value = eventSettings.address;
-                    if (inMaps) inMaps.value = eventSettings.mapsUrl;
-                    if (inAudio) inAudio.value = eventSettings.audioUrl || '';
-                    if (inPin) inPin.value = eventSettings.pin;
+                    document.getElementById('input-datetime').value = eventSettings.datetime;
+                    document.getElementById('input-venue').value = eventSettings.venue;
+                    document.getElementById('input-address').value = eventSettings.address;
+                    document.getElementById('input-photo').value = photoSrc;
+                    document.getElementById('input-maps').value = eventSettings.mapsUrl;
+                    document.getElementById('input-audio-url').value =
+                        (eventSettings.audioUrl && eventSettings.audioUrl.startsWith('data:audio'))
+                            ? '[ملف صوتي محفوظ سحابياً]'
+                            : (eventSettings.audioUrl || '');
+                    document.getElementById('input-pin').value = eventSettings.pin;
 
                     updateAudioModeIndicator();
                     updateCountdown();
@@ -887,7 +800,7 @@
             }
 
             /* -----------------------------------------------------------------
-4. محرك الصوت المزدوج
+               محرك الصوت المزدوج
             ----------------------------------------------------------------- */
             const customBgAudio = document.getElementById('custom-bg-audio');
             const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -911,17 +824,13 @@
                     const now = audioCtx.currentTime;
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
-
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(freq, now);
-
                     gain.gain.setValueAtTime(0.0001, now);
                     gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
-
                     osc.start(now);
                     osc.stop(now + 1.9);
                 } catch (e) {}
@@ -931,15 +840,10 @@
                 try {
                     if (!audioCtx) {
                         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                        if (AudioContextClass) {
-                            audioCtx = new AudioContextClass();
-                        }
+                        if (AudioContextClass) audioCtx = new AudioContextClass();
                     }
                     if (!audioCtx) return;
-
-                    if (audioCtx.state === 'suspended') {
-                        audioCtx.resume().catch(() => {});
-                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
 
                     isAudioPlaying = true;
                     if (audioIcon) audioIcon.className = 'fa-solid fa-volume-high text-lg';
@@ -959,10 +863,12 @@
 
             function getActiveCustomAudioSource() {
                 try {
-                    if (localAudioObjectUrl) return localAudioObjectUrl;
+                    if (tempSessionAudioUrl) return tempSessionAudioUrl;
                     const inputEl = document.getElementById('input-audio-url');
-                    const liveInputUrl = inputEl ? inputEl.value.trim() : '';
-                    if (liveInputUrl) return liveInputUrl;
+                    const liveInput = inputEl ? inputEl.value.trim() : '';
+                    if (liveInput && liveInput !== '[ملف صوتي محفوظ سحابياً]') {
+                        return liveInput;
+                    }
                     if (eventSettings.audioUrl && eventSettings.audioUrl.trim() !== '') {
                         return eventSettings.audioUrl.trim();
                     }
@@ -972,16 +878,9 @@
 
             function stopAllAudio(updateIcon = true) {
                 isAudioPlaying = false;
-                if (updateIcon && audioIcon) {
-                    audioIcon.className = 'fa-solid fa-volume-xmark text-lg';
-                }
-                if (pianoTimer) {
-                    clearInterval(pianoTimer);
-                    pianoTimer = null;
-                }
-                try {
-                    if (customBgAudio) customBgAudio.pause();
-                } catch (e) {}
+                if (updateIcon && audioIcon) audioIcon.className = 'fa-solid fa-volume-xmark text-lg';
+                if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
+                try { if (customBgAudio) customBgAudio.pause(); } catch (e) {}
             }
 
             function startBackgroundAudio() {
@@ -990,18 +889,17 @@
                     const customSource = getActiveCustomAudioSource();
 
                     if (customSource && customBgAudio) {
-                        if (customBgAudio.src !== customSource) {
+                        if (customBgAudio.getAttribute('data-src') !== customSource) {
                             customBgAudio.src = customSource;
+                            customBgAudio.setAttribute('data-src', customSource);
                         }
-                        customBgAudio.volume = 0.65;
+                        customBgAudio.volume = 0.7;
                         isAudioPlaying = true;
                         if (audioIcon) audioIcon.className = 'fa-solid fa-volume-high text-lg';
 
                         const playPromise = customBgAudio.play();
                         if (playPromise !== undefined) {
-                            playPromise.catch(() => {
-                                startFallbackPiano();
-                            });
+                            playPromise.catch(() => startFallbackPiano());
                         }
                         return;
                     }
@@ -1019,16 +917,13 @@
 
             if (audioToggleBtn) {
                 audioToggleBtn.addEventListener('click', () => {
-                    if (isAudioPlaying) {
-                        stopAllAudio(true);
-                    } else {
-                        startBackgroundAudio();
-                    }
+                    if (isAudioPlaying) stopAllAudio(true);
+                    else startBackgroundAudio();
                 });
             }
 
             /* -----------------------------------------------------------------
-5. شاشة البداية: الظرف التفاعلي
+               الظرف التفاعلي والعداد التنازلي والتقويم
             ----------------------------------------------------------------- */
             const envelopeOverlay = document.getElementById('envelope-overlay');
             const envelopeBox = document.getElementById('envelope-box');
@@ -1038,112 +933,63 @@
             function handleOpenEnvelope() {
                 if (envelopeOpened) return;
                 envelopeOpened = true;
-
-                try {
-                    if (envelopeBox) envelopeBox.classList.add('is-open');
-                } catch (e) {}
-
-                try {
-                    startBackgroundAudio();
-                } catch (e) {}
-
+                if (envelopeBox) envelopeBox.classList.add('is-open');
+                startBackgroundAudio();
                 setTimeout(() => {
-                    try {
-                        if (envelopeOverlay) {
-                            envelopeOverlay.classList.add('hidden-overlay');
-                        }
-                        revealVisibleElements();
-                    } catch (e) {}
+                    if (envelopeOverlay) envelopeOverlay.classList.add('hidden-overlay');
+                    revealVisibleElements();
                 }, 750);
             }
 
             if (openEnvelopeBtn) {
-                openEnvelopeBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    handleOpenEnvelope();
-                });
+                openEnvelopeBtn.addEventListener('click', (e) => { e.stopPropagation(); handleOpenEnvelope(); });
             }
-            if (envelopeBox) {
-                envelopeBox.addEventListener('click', handleOpenEnvelope);
-            }
+            if (envelopeBox) envelopeBox.addEventListener('click', handleOpenEnvelope);
 
-            /* -----------------------------------------------------------------
-6. العداد التنازلي الحي (Countdown)
-            ----------------------------------------------------------------- */
             function updateCountdown() {
                 try {
                     const targetTime = new Date(eventSettings.datetime).getTime();
                     const diff = targetTime - Date.now();
-
                     const dEl = document.getElementById('cd-days');
                     const hEl = document.getElementById('cd-hours');
                     const mEl = document.getElementById('cd-minutes');
                     const sEl = document.getElementById('cd-seconds');
-
-                    if (!dEl || !hEl || !mEl || !sEl) return;
+                    if (!dEl) return;
 
                     if (isNaN(targetTime) || diff <= 0) {
-                        dEl.textContent = '00';
-                        hEl.textContent = '00';
-                        mEl.textContent = '00';
-                        sEl.textContent = '00';
+                        dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = '00';
                         return;
                     }
-
-                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                    const minutes = Math.floor((diff / 1000 / 60) % 60);
-                    const seconds = Math.floor((diff / 1000) % 60);
-
-                    dEl.textContent = String(days).padStart(2, '0');
-                    hEl.textContent = String(hours).padStart(2, '0');
-                    mEl.textContent = String(minutes).padStart(2, '0');
-                    sEl.textContent = String(seconds).padStart(2, '0');
+                    dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                    hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+                    mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+                    sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
                 } catch (e) {}
             }
             setInterval(updateCountdown, 1000);
 
-            /* -----------------------------------------------------------------
-7. إضافة الموعد إلى التقويم (.ics File Download)
-            ----------------------------------------------------------------- */
-            const addCalendarBtn = document.getElementById('add-calendar-btn');
-            if (addCalendarBtn) {
-                addCalendarBtn.addEventListener('click', () => {
-                    try {
-                        const start = new Date(eventSettings.datetime);
-                        if (isNaN(start.getTime())) return;
-                        const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
-                        const toICSFormat = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-
-                        const icsData = [
-                            'BEGIN:VCALENDAR',
-                            'VERSION:2.0',
-                            'PRODID:-//OmarAndHabiba//Engagement//AR',
-                            'BEGIN:VEVENT',
-                            `DTSTART:${toICSFormat(start)}`,
-                            `DTEND:${toICSFormat(end)}`,
-                            'SUMMARY:حفل خطوبة عمر وحبيبة',
-                            `DESCRIPTION:يسرنا تشريفكم لحضور حفل خطوبة عمر وحبيبة. الموقع: ${eventSettings.mapsUrl}`,
-                            `LOCATION:${eventSettings.venue} - ${eventSettings.address}`,
-                            'END:VEVENT',
-                            'END:VCALENDAR'
-                        ].join('\r\n');
-
-                        const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = 'خطوبة_عمر_وحبيبة.ics';
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        URL.revokeObjectURL(url);
-                    } catch (e) {}
-                });
-            }
+            document.getElementById('add-calendar-btn')?.addEventListener('click', () => {
+                try {
+                    const start = new Date(eventSettings.datetime);
+                    if (isNaN(start.getTime())) return;
+                    const end = new Date(start.getTime() + 14400000);
+                    const toICS = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+                    const ics = [
+                        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+                        `DTSTART:${toICS(start)}`, `DTEND:${toICS(end)}`,
+                        'SUMMARY:حفل خطوبة عمر وحبيبة',
+                        `LOCATION:${eventSettings.venue} - ${eventSettings.address}`,
+                        'END:VEVENT', 'END:VCALENDAR'
+                    ].join('\r\n');
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+                    a.download = 'خطوبة_عمر_وحبيبة.ics';
+                    a.click();
+                } catch (e) {}
+            });
 
             /* -----------------------------------------------------------------
-8. تأكيد الحضور وحائط التهاني (RSVP & Guestbook)
+               حائط التهاني وتأكيد الحضور
             ----------------------------------------------------------------- */
             function escapeHTML(str) {
                 const div = document.createElement('div');
@@ -1152,499 +998,346 @@
             }
 
             function renderWishesWall() {
-                try {
-                    const wallEl = document.getElementById('wishes-wall');
-                    const badgeEl = document.getElementById('wishes-count-badge');
-                    if (!wallEl || !badgeEl) return;
+                const wallEl = document.getElementById('wishes-wall');
+                const badgeEl = document.getElementById('wishes-count-badge');
+                if (!wallEl || !badgeEl) return;
+                badgeEl.textContent = `${wishesList.length} تهنئة`;
 
-                    badgeEl.textContent = `${wishesList.length} تهنئة`;
+                if (wishesList.length === 0) {
+                    wallEl.innerHTML = `<div class="col-span-full bg-white/85 rounded-2xl border border-blush-200 p-8 text-center text-plum/65"><i class="fa-regular fa-heart text-blush-500 text-2xl mb-2 block"></i><p class="font-bold">كونوا أول من يترك تهنئة جميلة لعمر وحبيبة!</p></div>`;
+                    return;
+                }
 
-                    if (wishesList.length === 0) {
-                        wallEl.innerHTML = `
-                            <div class="col-span-full bg-white/85 rounded-2xl border border-blush-200 p-8 text-center text-plum/65">
-                                <i class="fa-regular fa-heart text-blush-500 text-2xl mb-2 block"></i>
-                                <p class="font-bold">كونوا أول من يترك تهنئة جميلة لعمر وحبيبة!</p>
-                            </div>
-                        `;
-                        return;
-                    }
-
-                    wallEl.innerHTML = wishesList.map(item => `
-                        <div class="bg-white/95 rounded-2xl border border-blush-200/80 p-5 shadow-sm hover:shadow-joy transition-shadow">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-100 to-peach-100 border border-blush-200 flex items-center justify-center text-blush-600 font-amiri font-bold text-lg shrink-0">
-                                        ${escapeHTML((item.name || 'ض').charAt(0))}
-                                    </div>
-                                    <div>
-                                        <h4 class="font-bold text-plum text-sm">${escapeHTML(item.name)}</h4>
-                                        <span class="text-[11px] text-plum/50">${escapeHTML(item.createdAt || 'الآن')}</span>
-                                    </div>
+                wallEl.innerHTML = wishesList.map(item => `
+                    <div class="bg-white/95 rounded-2xl border border-blush-200/80 p-5 shadow-sm hover:shadow-joy transition-shadow">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-100 to-peach-100 border border-blush-200 flex items-center justify-center text-blush-600 font-amiri font-bold text-lg shrink-0">
+                                    ${escapeHTML((item.name || 'ض').charAt(0))}
                                 </div>
-                                <span class="text-[11px] px-2.5 py-1 rounded-full font-bold shrink-0 ${item.status === 'attending' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
-                                    ${item.status === 'attending' ? `سيحضر (${item.count || 1})` : 'معتذر'}
-                                </span>
+                                <div>
+                                    <h4 class="font-bold text-plum text-sm">${escapeHTML(item.name)}</h4>
+                                    <span class="text-[11px] text-plum/50">${escapeHTML(item.createdAt || 'الآن')}</span>
+                                </div>
                             </div>
-                            <p class="text-sm text-plum/85 leading-relaxed">
-                                "${escapeHTML(item.message)}"
-                            </p>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full font-bold shrink-0 ${item.status === 'attending' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                                ${item.status === 'attending' ? `سيحضر (${item.count || 1})` : 'معتذر'}
+                            </span>
                         </div>
-                    `).join('');
-                } catch (e) {}
+                        <p class="text-sm text-plum/85 leading-relaxed">"${escapeHTML(item.message)}"</p>
+                    </div>
+                `).join('');
             }
 
             const guestStatusEl = document.getElementById('guest-status');
             const companionsFieldEl = document.getElementById('companions-field');
+            guestStatusEl?.addEventListener('change', () => {
+                companionsFieldEl?.classList.toggle('opacity-40', guestStatusEl.value === 'declining');
+                companionsFieldEl?.classList.toggle('pointer-events-none', guestStatusEl.value === 'declining');
+            });
 
-            if (guestStatusEl && companionsFieldEl) {
-                guestStatusEl.addEventListener('change', () => {
-                    if (guestStatusEl.value === 'declining') {
-                        companionsFieldEl.classList.add('opacity-40', 'pointer-events-none');
-                    } else {
-                        companionsFieldEl.classList.remove('opacity-40', 'pointer-events-none');
-                    }
-                });
-            }
+            document.getElementById('rsvp-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('submit-rsvp-btn');
+                const name = document.getElementById('guest-name').value.trim();
+                const status = guestStatusEl.value;
+                const count = status === 'attending' ? Number(document.getElementById('guest-count').value || 1) : 0;
+                const message = document.getElementById('guest-message').value.trim();
+                if (!name || !message) return;
 
-            const rsvpForm = document.getElementById('rsvp-form');
-            const submitRsvpBtn = document.getElementById('submit-rsvp-btn');
-            const thankYouToast = document.getElementById('rsvp-thankyou-toast');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري الإرسال...</span>';
 
-            if (rsvpForm) {
-                rsvpForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    try {
-                        const name = document.getElementById('guest-name').value.trim();
-                        const status = guestStatusEl ? guestStatusEl.value : 'attending';
-                        const count = status === 'attending' ? Number(document.getElementById('guest-count').value || 1) : 0;
-                        const message = document.getElementById('guest-message').value.trim();
+                const newWish = {
+                    name, status, count, message,
+                    createdAt: new Date().toLocaleDateString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                    timestamp: Date.now()
+                };
 
-                        if (!name || !message) return;
+                const cloudId = await pushNewWishToCloud(newWish);
+                newWish.id = cloudId || ('local_' + Date.now());
+                wishesList.unshift(newWish);
+                saveWishesLocally();
+                renderWishesWall();
+                if (isAdminAuthenticated) renderAdminGuests();
 
-                        if (submitRsvpBtn) {
-                            submitRsvpBtn.disabled = true;
-                            submitRsvpBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري الإرسال...</span>';
-                        }
+                e.target.reset();
+                companionsFieldEl?.classList.remove('opacity-40', 'pointer-events-none');
+                const toast = document.getElementById('rsvp-thankyou-toast');
+                toast?.classList.remove('hidden');
+                setTimeout(() => toast?.classList.add('hidden'), 5000);
 
-                        const nowFormatted = new Date().toLocaleDateString('ar-EG', {
-                            month: 'short',
-                            day: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        });
-
-                        const newWish = {
-                            name,
-                            status,
-                            count,
-                            message,
-                            createdAt: nowFormatted,
-                            timestamp: Date.now()
-                        };
-
-                        const cloudId = await pushNewWishToCloud(newWish);
-                        newWish.id = cloudId || ('local_' + Date.now());
-
-                        wishesList.unshift(newWish);
-                        saveWishesLocally();
-                        renderWishesWall();
-                        if (isAdminAuthenticated) renderAdminGuests();
-
-                        rsvpForm.reset();
-                        if (companionsFieldEl) companionsFieldEl.classList.remove('opacity-40', 'pointer-events-none');
-                        if (thankYouToast) {
-                            thankYouToast.classList.remove('hidden');
-                            setTimeout(() => thankYouToast.classList.add('hidden'), 5000);
-                        }
-                    } catch (err) {} finally {
-                        if (submitRsvpBtn) {
-                            submitRsvpBtn.disabled = false;
-                            submitRsvpBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-gold-light"></i><span>إرسال التهنئة وتأكيد الحضور</span>';
-                        }
-                    }
-                });
-            }
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane text-gold-light"></i><span>إرسال التهنئة وتأكيد الحضور</span>';
+            });
 
             /* -----------------------------------------------------------------
-9. لوحة تحكم العروسين الشاملة (Admin Modal)
+               لوحة تحكم العروسين
             ----------------------------------------------------------------- */
             const adminModal = document.getElementById('admin-modal');
-            const openAdminBtn = document.getElementById('open-admin-btn');
-            const closeAdminBtn = document.getElementById('close-admin-btn');
-            const adminLoginScreen = document.getElementById('admin-login-screen');
-            const adminDashboardScreen = document.getElementById('admin-dashboard-screen');
-            const adminPinForm = document.getElementById('admin-pin-form');
-            const adminPinInput = document.getElementById('admin-pin-input');
-            const adminPinError = document.getElementById('admin-pin-error');
-
-            const tabBtnSettings = document.getElementById('tab-btn-settings');
-            const tabBtnGuests = document.getElementById('tab-btn-guests');
-            const tabPanelSettings = document.getElementById('tab-panel-settings');
-            const tabPanelGuests = document.getElementById('tab-panel-guests');
-
-            function switchAdminTab(tab) {
-                if (!tabBtnSettings || !tabBtnGuests || !tabPanelSettings || !tabPanelGuests) return;
-                if (tab === 'settings') {
-                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
-                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5';
-                    tabPanelSettings.classList.remove('hidden');
-                    tabPanelGuests.classList.add('hidden');
-                } else {
-                    tabBtnGuests.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
-                    tabBtnSettings.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5';
-                    tabPanelGuests.classList.remove('hidden');
-                    tabPanelSettings.classList.add('hidden');
-                    fetchCloudWishes();
-                }
-            }
-
-            if (tabBtnSettings) tabBtnSettings.addEventListener('click', () => switchAdminTab('settings'));
-            if (tabBtnGuests) tabBtnGuests.addEventListener('click', () => switchAdminTab('guests'));
-
-            if (openAdminBtn && adminModal) {
-                openAdminBtn.addEventListener('click', () => {
-                    adminModal.classList.remove('hidden');
-                    adminModal.classList.add('flex');
-                    if (isAdminAuthenticated) {
-                        syncSettingsToUI();
-                        fetchCloudWishes();
-                    } else if (adminPinInput) {
-                        adminPinInput.value = '';
-                        if (adminPinError) adminPinError.classList.add('hidden');
-                        setTimeout(() => adminPinInput.focus(), 100);
-                    }
-                });
-            }
-
-            function closeAdminModal() {
-                if (!adminModal) return;
+            document.getElementById('open-admin-btn')?.addEventListener('click', () => {
+                adminModal.classList.remove('hidden');
+                adminModal.classList.add('flex');
+                if (isAdminAuthenticated) { syncSettingsToUI(); fetchCloudWishes(); }
+            });
+            document.getElementById('close-admin-btn')?.addEventListener('click', () => {
                 adminModal.classList.add('hidden');
                 adminModal.classList.remove('flex');
-            }
-            if (closeAdminBtn) closeAdminBtn.addEventListener('click', closeAdminModal);
-            if (adminModal) {
-                adminModal.addEventListener('click', (e) => {
-                    if (e.target === adminModal) closeAdminModal();
-                });
-            }
+            });
 
-            if (adminPinForm) {
-                adminPinForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    if (adminPinInput && adminPinInput.value.trim() === eventSettings.pin) {
-                        isAdminAuthenticated = true;
-                        if (adminLoginScreen) adminLoginScreen.classList.add('hidden');
-                        if (adminDashboardScreen) adminDashboardScreen.classList.remove('hidden');
-                        syncSettingsToUI();
-                        fetchCloudWishes();
-                        switchAdminTab('settings');
-                    } else {
-                        if (adminPinError) adminPinError.classList.remove('hidden');
-                        if (adminPinInput) {
-                            adminPinInput.value = '';
-                            adminPinInput.focus();
-                        }
-                    }
-                });
-            }
+            document.getElementById('admin-pin-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pinVal = document.getElementById('admin-pin-input').value.trim();
+                if (pinVal === eventSettings.pin) {
+                    isAdminAuthenticated = true;
+                    document.getElementById('admin-login-screen').classList.add('hidden');
+                    document.getElementById('admin-dashboard-screen').classList.remove('hidden');
+                    syncSettingsToUI();
+                    fetchCloudWishes();
+                } else {
+                    document.getElementById('admin-pin-error').classList.remove('hidden');
+                }
+            });
 
-            const adminSettingsForm = document.getElementById('admin-settings-form');
-            const settingsSavedAlert = document.getElementById('settings-saved-alert');
+            document.getElementById('tab-btn-settings')?.addEventListener('click', () => {
+                document.getElementById('tab-panel-settings').classList.remove('hidden');
+                document.getElementById('tab-panel-guests').classList.add('hidden');
+                document.getElementById('tab-btn-settings').className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                document.getElementById('tab-btn-guests').className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5';
+            });
 
-            if (adminSettingsForm) {
-                adminSettingsForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    try {
-                        eventSettings.datetime = document.getElementById('input-datetime').value || eventSettings.datetime;
-                        eventSettings.venue = document.getElementById('input-venue').value.trim();
-                        eventSettings.address = document.getElementById('input-address').value.trim();
-                        eventSettings.mapsUrl = document.getElementById('input-maps').value.trim();
-                        eventSettings.audioUrl = document.getElementById('input-audio-url').value.trim();
-                        const newPin = document.getElementById('input-pin').value.trim();
-                        if (newPin) eventSettings.pin = newPin;
-
-                        saveSettingsLocally();
-                        syncSettingsToUI();
-                        await pushCloudSettings();
-
-                        if (isAudioPlaying) {
-                            startBackgroundAudio();
-                        }
-
-                        if (settingsSavedAlert) {
-                            settingsSavedAlert.classList.remove('hidden');
-                            setTimeout(() => settingsSavedAlert.classList.add('hidden'), 4000);
-                        }
-                    } catch (err) {}
-                });
-            }
+            document.getElementById('tab-btn-guests')?.addEventListener('click', () => {
+                document.getElementById('tab-panel-guests').classList.remove('hidden');
+                document.getElementById('tab-panel-settings').classList.add('hidden');
+                document.getElementById('tab-btn-guests').className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-blush-600 text-white shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                document.getElementById('tab-btn-settings').className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1.5';
+                fetchCloudWishes();
+            });
 
             const inputAudioFile = document.getElementById('input-audio-file');
             const audioFileStatus = document.getElementById('audio-file-status');
 
-            if (inputAudioFile) {
-                inputAudioFile.addEventListener('change', (e) => {
-                    try {
-                        const file = e.target.files && e.target.files[0];
-                        if (!file) return;
+            inputAudioFile?.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
 
-                        if (localAudioObjectUrl) {
-                            URL.revokeObjectURL(localAudioObjectUrl);
-                        }
-                        localAudioObjectUrl = URL.createObjectURL(file);
-                        localAudioFileName = file.name;
-
-                        if (audioFileStatus) {
-                            audioFileStatus.textContent = `تم اختيار الملف: "${file.name}" - جاهز للتجربة!`;
-                            audioFileStatus.classList.remove('hidden');
-                        }
+                if (file.size <= 2 * 1024 * 1024) {
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        const base64Audio = ev.target.result;
+                        eventSettings.audioUrl = base64Audio;
+                        tempSessionAudioUrl = '';
+                        document.getElementById('input-audio-url').value = '[ملف صوتي محفوظ سحابياً]';
+                        audioFileStatus.className = 'text-[11px] font-bold text-emerald-700';
+                        audioFileStatus.textContent = `تم تجهيز "${file.name}" للحفظ الدائم! اضغط على "حفظ التعديلات ونشرها للجميع" بالأسفل لتثبيته.`;
+                        audioFileStatus.classList.remove('hidden');
                         updateAudioModeIndicator();
                         startBackgroundAudio();
-                    } catch (err) {}
-                });
-            }
-
-            const testAudioBtn = document.getElementById('test-audio-btn');
-            if (testAudioBtn) {
-                testAudioBtn.addEventListener('click', () => {
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    if (tempSessionAudioUrl) URL.revokeObjectURL(tempSessionAudioUrl);
+                    tempSessionAudioUrl = URL.createObjectURL(file);
+                    audioFileStatus.className = 'text-[11px] font-bold text-amber-700 bg-amber-50 p-2 rounded-lg border border-amber-200';
+                    audioFileStatus.textContent = `تنبيه: حجم الملف (${(file.size / (1024 * 1024)).toFixed(1)} ميجا) كبير على الحفظ المباشر وسيختفي بعد الرفرش. لتثبيته دائماً للجميع، ارفع الملف في مستودع GitHub واكتب اسمه في الخانة أعلاه (مثل: song.mp3) ثم اضغط حفظ.`;
+                    audioFileStatus.classList.remove('hidden');
                     updateAudioModeIndicator();
                     startBackgroundAudio();
-                });
-            }
+                }
+            });
 
-            const resetAudioBtn = document.getElementById('reset-audio-btn');
-            if (resetAudioBtn) {
-                resetAudioBtn.addEventListener('click', async () => {
-                    try {
-                        if (localAudioObjectUrl) {
-                            URL.revokeObjectURL(localAudioObjectUrl);
-                            localAudioObjectUrl = '';
-                            localAudioFileName = '';
-                        }
-                        if (inputAudioFile) inputAudioFile.value = '';
-                        const inAudioUrl = document.getElementById('input-audio-url');
-                        if (inAudioUrl) inAudioUrl.value = '';
-                        eventSettings.audioUrl = '';
-                        if (audioFileStatus) audioFileStatus.classList.add('hidden');
+            document.getElementById('admin-settings-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const saveBtn = document.getElementById('save-settings-btn');
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري الحفظ السحابي...</span>';
 
-                        saveSettingsLocally();
-                        await pushCloudSettings();
-                        updateAudioModeIndicator();
-                        startBackgroundAudio();
-                    } catch (err) {}
-                });
-            }
+                eventSettings.datetime = document.getElementById('input-datetime').value || eventSettings.datetime;
+                eventSettings.venue = document.getElementById('input-venue').value.trim();
+                eventSettings.address = document.getElementById('input-address').value.trim();
+                eventSettings.photoUrl = document.getElementById('input-photo').value.trim() || 'couple.jpg';
+                eventSettings.mapsUrl = document.getElementById('input-maps').value.trim();
+
+                const rawAudioInput = document.getElementById('input-audio-url').value.trim();
+                if (rawAudioInput !== '[ملف صوتي محفوظ سحابياً]') {
+                    eventSettings.audioUrl = rawAudioInput;
+                    tempSessionAudioUrl = '';
+                }
+
+                const newPin = document.getElementById('input-pin').value.trim();
+                if (newPin) eventSettings.pin = newPin;
+
+                saveSettingsLocally();
+                const pushed = await pushCloudSettings();
+                syncSettingsToUI();
+
+                if (isAudioPlaying) startBackgroundAudio();
+
+                const alertEl = document.getElementById('settings-saved-alert');
+                alertEl.textContent = pushed
+                    ? '✓ تم حفظ التعديلات والصورة والصوت في قاعدة البيانات السحابية بنجاح!'
+                    : '✓ تم حفظ التعديلات محلياً!';
+                alertEl.classList.remove('hidden');
+                setTimeout(() => alertEl.classList.add('hidden'), 4500);
+
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>حفظ التعديلات ونشرها للجميع</span>';
+            });
+
+            document.getElementById('test-audio-btn')?.addEventListener('click', () => {
+                updateAudioModeIndicator();
+                startBackgroundAudio();
+            });
+
+            document.getElementById('reset-audio-btn')?.addEventListener('click', async () => {
+                if (tempSessionAudioUrl) { URL.revokeObjectURL(tempSessionAudioUrl); tempSessionAudioUrl = ''; }
+                inputAudioFile.value = '';
+                document.getElementById('input-audio-url').value = '';
+                eventSettings.audioUrl = '';
+                audioFileStatus.classList.add('hidden');
+                saveSettingsLocally();
+                await pushCloudSettings();
+                updateAudioModeIndicator();
+                startBackgroundAudio();
+            });
 
             function renderAdminGuests() {
-                try {
-                    let totalPeople = 0;
-                    let confirmedDocs = 0;
-                    let declinedDocs = 0;
+                let totalPeople = 0, confirmedDocs = 0, declinedDocs = 0;
+                wishesList.forEach(w => {
+                    if (w.status === 'attending') { confirmedDocs++; totalPeople += Number(w.count || 1); }
+                    else { declinedDocs++; }
+                });
+                document.getElementById('stat-confirmed-people').textContent = totalPeople;
+                document.getElementById('stat-confirmed-docs').textContent = confirmedDocs;
+                document.getElementById('stat-declined-docs').textContent = declinedDocs;
+                document.getElementById('admin-tab-count').textContent = wishesList.length;
 
-                    wishesList.forEach(w => {
-                        if (w.status === 'attending') {
-                            confirmedDocs++;
-                            totalPeople += Number(w.count || 1);
-                        } else {
-                            declinedDocs++;
-                        }
-                    });
-
-                    const statPeople = document.getElementById('stat-confirmed-people');
-                    const statDocs = document.getElementById('stat-confirmed-docs');
-                    const statDeclined = document.getElementById('stat-declined-docs');
-                    const tabCount = document.getElementById('admin-tab-count');
-
-                    if (statPeople) statPeople.textContent = totalPeople;
-                    if (statDocs) statDocs.textContent = confirmedDocs;
-                    if (statDeclined) statDeclined.textContent = declinedDocs;
-                    if (tabCount) tabCount.textContent = wishesList.length;
-
-                    const listContainer = document.getElementById('admin-wishes-list');
-                    if (!listContainer) return;
-
-                    if (wishesList.length === 0) {
-                        listContainer.innerHTML = `<p class="text-center text-xs text-plum/50 py-6">لا توجد ردود مسجلة حالياً.</p>`;
-                        return;
-                    }
-
-                    listContainer.innerHTML = wishesList.map(w => `
-                        <div class="bg-white border border-blush-200 rounded-xl p-3.5 flex items-start justify-between gap-3">
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-bold text-sm text-plum">${escapeHTML(w.name)}</span>
-                                    <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${w.status === 'attending' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
-                                        ${w.status === 'attending' ? `حاضر (${w.count || 1} أفراد)` : 'معتذر'}
-                                    </span>
-                                </div>
-                                <p class="text-xs text-plum/80">${escapeHTML(w.message)}</p>
+                const listContainer = document.getElementById('admin-wishes-list');
+                if (wishesList.length === 0) {
+                    listContainer.innerHTML = `<p class="text-center text-xs text-plum/50 py-6">لا توجد ردود مسجلة حالياً.</p>`;
+                    return;
+                }
+                listContainer.innerHTML = wishesList.map(w => `
+                    <div class="bg-white border border-blush-200 rounded-xl p-3.5 flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-bold text-sm text-plum">${escapeHTML(w.name)}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${w.status === 'attending' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                    ${w.status === 'attending' ? `حاضر (${w.count || 1} أفراد)` : 'معتذر'}
+                                </span>
                             </div>
-                            <button type="button" data-id="${w.id}" title="حذف الرسالة" class="delete-wish-btn w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
-                                <i class="fa-solid fa-trash-can text-xs pointer-events-none"></i>
-                            </button>
+                            <p class="text-xs text-plum/80">${escapeHTML(w.message)}</p>
                         </div>
-                    `).join('');
+                        <button type="button" data-id="${w.id}" class="delete-wish-btn w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs pointer-events-none"></i>
+                        </button>
+                    </div>
+                `).join('');
 
-                    document.querySelectorAll('.delete-wish-btn').forEach(btn => {
-                        btn.addEventListener('click', async (e) => {
-                            const targetId = e.currentTarget.getAttribute('data-id');
-                            wishesList = wishesList.filter(item => item.id !== targetId);
-                            saveWishesLocally();
-                            renderWishesWall();
-                            renderAdminGuests();
-                            await deleteWishFromCloud(targetId);
-                        });
+                document.querySelectorAll('.delete-wish-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const targetId = e.currentTarget.getAttribute('data-id');
+                        wishesList = wishesList.filter(item => item.id !== targetId);
+                        saveWishesLocally();
+                        renderWishesWall();
+                        renderAdminGuests();
+                        await deleteWishFromCloud(targetId);
                     });
-                } catch (err) {}
-            }
-
-            const refreshGuestsBtn = document.getElementById('refresh-guests-btn');
-            if (refreshGuestsBtn) {
-                refreshGuestsBtn.addEventListener('click', () => {
-                    fetchCloudWishes();
                 });
             }
 
-            const copyGuestsBtn = document.getElementById('copy-guests-btn');
-            if (copyGuestsBtn) {
-                copyGuestsBtn.addEventListener('click', () => {
-                    try {
-                        const confirmed = wishesList.filter(w => w.status === 'attending');
-                        const lines = confirmed.map((w, idx) => `${idx + 1}. ${w.name} (${w.count || 1} أفراد)`).join('\n');
-                        const fullText = `قائمة المؤكدين لحضور خطوبة عمر وحبيبة:\n\n${lines || 'لا يوجد حضور مؤكد بعد'}`;
+            document.getElementById('refresh-guests-btn')?.addEventListener('click', fetchCloudWishes);
+            document.getElementById('copy-guests-btn')?.addEventListener('click', () => {
+                const confirmed = wishesList.filter(w => w.status === 'attending');
+                const lines = confirmed.map((w, i) => `${i + 1}. ${w.name} (${w.count || 1} أفراد)`).join('\n');
+                navigator.clipboard?.writeText(`قائمة المؤكدين لحضور خطوبة عمر وحبيبة:\n\n${lines || 'لا يوجد حضور مؤكد بعد'}`);
+                const fb = document.getElementById('copy-guests-feedback');
+                fb.classList.remove('hidden');
+                setTimeout(() => fb.classList.add('hidden'), 3500);
+            });
 
-                        const tempArea = document.createElement('textarea');
-                        tempArea.value = fullText;
-                        document.body.appendChild(tempArea);
-                        tempArea.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(tempArea);
-
-                        const feedback = document.getElementById('copy-guests-feedback');
-                        if (feedback) {
-                            feedback.classList.remove('hidden');
-                            setTimeout(() => feedback.classList.add('hidden'), 3500);
-                        }
-                    } catch (err) {}
-                });
-            }
-
-            const generateShareBtn = document.getElementById('generate-share-link-btn');
-            if (generateShareBtn) {
-                generateShareBtn.addEventListener('click', () => {
-                    try {
-                        const shareUrl = window.location.href.split('?')[0];
-                        const outputInput = document.getElementById('share-link-output');
-                        if (outputInput) {
-                            outputInput.value = shareUrl;
-                            outputInput.select();
-                            document.execCommand('copy');
-                        }
-
-                        const copiedMsg = document.getElementById('share-link-copied-msg');
-                        if (copiedMsg) {
-                            copiedMsg.classList.remove('hidden');
-                            setTimeout(() => copiedMsg.classList.add('hidden'), 4500);
-                        }
-                    } catch (err) {}
-                });
-            }
+            document.getElementById('generate-share-link-btn')?.addEventListener('click', () => {
+                const shareUrl = window.location.href.split('?')[0];
+                const out = document.getElementById('share-link-output');
+                out.value = shareUrl;
+                navigator.clipboard?.writeText(shareUrl);
+                const msg = document.getElementById('share-link-copied-msg');
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 4500);
+            });
 
             /* -----------------------------------------------------------------
-10. حركات الظهور وخلفية القلوب والنجوم المبهجة
+               حركات الظهور وخلفية القلوب المتطايرة
             ----------------------------------------------------------------- */
             function revealVisibleElements() {
-                try {
-                    const elements = document.querySelectorAll('.fade-up');
-                    const triggerBottom = window.innerHeight - 40;
-                    elements.forEach(el => {
-                        if (el.getBoundingClientRect().top < triggerBottom) {
-                            el.classList.add('visible');
-                        }
-                    });
-                } catch (e) {}
+                document.querySelectorAll('.fade-up').forEach(el => {
+                    if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('visible');
+                });
             }
             window.addEventListener('scroll', revealVisibleElements);
 
-            try {
-                const canvas = document.getElementById('sparkle-canvas');
-                if (canvas) {
-                    const ctx = canvas.getContext('2d');
-                    let particles = [];
-                    const palette = ['#FB7185', '#F43F5E', '#F59E0B', '#FBBF24', '#FDA4AF'];
+            const canvas = document.getElementById('sparkle-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+                const palette = ['#FB7185', '#F43F5E', '#F59E0B', '#FBBF24', '#FDA4AF'];
+                const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+                window.addEventListener('resize', resize);
+                resize();
 
-                    function resizeSparkleCanvas() {
-                        canvas.width = window.innerWidth;
-                        canvas.height = window.innerHeight;
+                class JoyParticle {
+                    constructor() { this.reset(true); }
+                    reset(init = false) {
+                        this.x = Math.random() * canvas.width;
+                        this.y = init ? Math.random() * canvas.height : -20;
+                        this.size = Math.random() * 6 + 4;
+                        this.speedY = Math.random() * 0.65 + 0.25;
+                        this.speedX = (Math.random() - 0.5) * 0.55;
+                        this.alpha = Math.random() * 0.45 + 0.15;
+                        this.color = palette[Math.floor(Math.random() * palette.length)];
+                        this.isHeart = Math.random() > 0.45;
+                        this.wobble = Math.random() * Math.PI * 2;
                     }
-                    window.addEventListener('resize', resizeSparkleCanvas);
-                    resizeSparkleCanvas();
-
-                    class JoyParticle {
-                        constructor() { this.reset(true); }
-                        reset(init = false) {
-                            this.x = Math.random() * canvas.width;
-                            this.y = init ? Math.random() * canvas.height : -20;
-                            this.size = Math.random() * 6 + 4;
-                            this.speedY = Math.random() * 0.65 + 0.25;
-                            this.speedX = (Math.random() - 0.5) * 0.55;
-                            this.alpha = Math.random() * 0.45 + 0.15;
-                            this.color = palette[Math.floor(Math.random() * palette.length)];
-                            this.isHeart = Math.random() > 0.45;
-                            this.wobble = Math.random() * Math.PI * 2;
-                        }
-                        update() {
-                            this.y += this.speedY;
-                            this.wobble += 0.02;
-                            this.x += this.speedX + Math.sin(this.wobble) * 0.25;
-                            if (this.y > canvas.height + 20) this.reset();
-                        }
-                        drawHeart(x, y, size) {
+                    update() {
+                        this.y += this.speedY;
+                        this.wobble += 0.02;
+                        this.x += this.speedX + Math.sin(this.wobble) * 0.25;
+                        if (this.y > canvas.height + 20) this.reset();
+                    }
+                    draw() {
+                        ctx.save();
+                        ctx.globalAlpha = this.alpha;
+                        ctx.fillStyle = this.color;
+                        if (this.isHeart) {
                             ctx.beginPath();
-                            const topCurveHeight = size * 0.3;
-                            ctx.moveTo(x, y + topCurveHeight);
-                            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
-                            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
-                            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
-                            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
-                            ctx.closePath();
+                            const top = this.size * 0.3;
+                            ctx.moveTo(this.x, this.y + top);
+                            ctx.bezierCurveTo(this.x, this.y, this.x - this.size / 2, this.y, this.x - this.size / 2, this.y + top);
+                            ctx.bezierCurveTo(this.x - this.size / 2, this.y + (this.size + top) / 2, this.x, this.y + (this.size + top) / 1.4, this.x, this.y + this.size);
+                            ctx.bezierCurveTo(this.x, this.y + (this.size + top) / 1.4, this.x + this.size / 2, this.y + (this.size + top) / 2, this.x + this.size / 2, this.y + top);
+                            ctx.bezierCurveTo(this.x + this.size / 2, this.y, this.x, this.y, this.x, this.y + top);
+                            ctx.fill();
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(this.x, this.y, this.size * 0.35, 0, Math.PI * 2);
                             ctx.fill();
                         }
-                        draw() {
-                            ctx.save();
-                            ctx.globalAlpha = this.alpha;
-                            ctx.fillStyle = this.color;
-                            if (this.isHeart) {
-                                this.drawHeart(this.x, this.y, this.size);
-                            } else {
-                                ctx.beginPath();
-                                ctx.arc(this.x, this.y, this.size * 0.35, 0, Math.PI * 2);
-                                ctx.fill();
-                            }
-                            ctx.restore();
-                        }
+                        ctx.restore();
                     }
-
-                    const count = window.innerWidth < 640 ? 24 : 42;
-                    for (let i = 0; i < count; i++) particles.push(new JoyParticle());
-
-                    function animateParticles() {
-                        ctx.clearRect(0, 0, canvas.width, canvas.height);
-                        particles.forEach(p => { p.update(); p.draw(); });
-                        requestAnimationFrame(animateParticles);
-                    }
-                    animateParticles();
                 }
-            } catch (e) {}
+                for (let i = 0; i < (window.innerWidth < 640 ? 24 : 42); i++) particles.push(new JoyParticle());
+                (function animate() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(p => { p.update(); p.draw(); });
+                    requestAnimationFrame(animate);
+                })();
+            }
 
-            // تشغيل التهيئة الأولية وجلب البيانات من Firebase
             loadLocalCache();
             syncSettingsToUI();
             renderWishesWall();
             fetchCloudSettings();
             fetchCloudWishes();
-
-            // تحديث تلقائي للتهاني كل 20 ثانية
             setInterval(fetchCloudWishes, 20000);
         })();
     </script>
