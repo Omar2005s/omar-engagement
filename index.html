@@ -120,7 +120,6 @@
         ::-webkit-scrollbar-track { background: #FFF5F7; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #FB7185, #F59E0B); border-radius: 9999px; }
 
-        /* شريط السحب الأفقي للصور */
         .gallery-slider::-webkit-scrollbar { height: 6px; }
         .gallery-slider::-webkit-scrollbar-thumb { background: #FECDD9; border-radius: 9999px; }
     </style>
@@ -216,7 +215,7 @@
                 <span>دعوة حفل خطوبة</span>
             </span>
 
-            <!-- إطار صورة العروسين الرئيسية -->
+            <!-- إطار صورة العروسين الرئيسية (يدعم صورة ثابتة أو GIF) -->
             <div id="hero-photo-wrapper" class="relative z-10 mx-auto my-4 w-44 h-44 sm:w-56 sm:h-56 couple-photo-frame">
                 <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-blush-400 via-gold-bright to-blush-200 opacity-75 blur-sm"></div>
                 <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-blush-400 via-gold-light to-blush-500 shadow-joy">
@@ -316,15 +315,14 @@
             </div>
         </section>
 
-        <!-- 3. معرض "شريط ذكرياتنا الباقية" الديناميكي (يتغير حسب العدد وشكل العرض) -->
+        <!-- 3. معرض "شريط ذكرياتنا الباقية" الديناميكي (يدعم الصور، GIF، والفيديو) -->
         <section id="gallery-section" class="fade-up text-center space-y-6">
             <div>
-                <span class="text-xs font-bold tracking-widest text-blush-600">لحظات لا تُنسى</span>
+                <span class="text-xs font-bold tracking-widest text-blush-600">لحظات حية لا تُنسى</span>
                 <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum mt-1">شريط ذكرياتنا الباقية</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-blush-400 to-gold-bright mx-auto mt-3 rounded-full"></div>
             </div>
 
-            <!-- حاوية الصور الديناميكية -->
             <div id="dynamic-gallery-container"></div>
         </section>
 
@@ -414,7 +412,7 @@
         </footer>
     </main>
 
-    <!-- 5. لوحة تحكم العروسين الشاملة (3 تبويبات: البيانات والصوت / معرض الصور / الحضور) -->
+    <!-- 5. لوحة تحكم العروسين الشاملة -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/60 backdrop-blur-sm p-4">
         <div class="bg-pearl rounded-3xl border border-blush-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
             
@@ -425,7 +423,7 @@
                     </div>
                     <div>
                         <h3 class="font-amiri text-xl sm:text-2xl font-bold text-plum">لوحة تحكم العروسين</h3>
-                        <p class="text-[11px] text-plum/65">إدارة البيانات، معرض الصور وتخطيطها، الصوت، والحضور</p>
+                        <p class="text-[11px] text-plum/65">إدارة البيانات، الصور والـ GIF والفيديو، الصوت، والحضور</p>
                     </div>
                 </div>
                 <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-full bg-white text-plum/70 hover:text-blush-600 hover:bg-blush-100 flex items-center justify-center transition-colors cursor-pointer">
@@ -459,8 +457,8 @@
                         <span>البيانات والصوت</span>
                     </button>
                     <button type="button" id="tab-btn-gallery" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1">
-                        <i class="fa-solid fa-images"></i>
-                        <span>الصور (<span id="admin-gallery-count">0</span>)</span>
+                        <i class="fa-solid fa-film"></i>
+                        <span>الصور و GIF (<span id="admin-gallery-count">0</span>)</span>
                     </button>
                     <button type="button" id="tab-btn-guests" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-plum/70 hover:text-plum transition-all cursor-pointer flex items-center justify-center gap-1">
                         <i class="fa-solid fa-users"></i>
@@ -488,8 +486,8 @@
                                 <input type="text" id="input-address" required placeholder="مثال: شارع النيل، القاهرة" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm focus:outline-none focus:border-blush-500">
                             </div>
                             <div>
-                                <label for="input-photo" class="block text-xs font-bold text-plum mb-1">صورة العروسين الدائرية (في الأعلى)</label>
-                                <input type="text" id="input-photo" placeholder="couple.jpg" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm text-left focus:outline-none focus:border-blush-500">
+                                <label for="input-photo" class="block text-xs font-bold text-plum mb-1">صورة العروسين الدائرية (JPG أو GIF)</label>
+                                <input type="text" id="input-photo" placeholder="couple.jpg أو couple.gif" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 text-plum text-sm text-left focus:outline-none focus:border-blush-500">
                             </div>
                         </div>
 
@@ -552,14 +550,14 @@
                     </form>
                 </div>
 
-                <!-- التبويب الثاني: إدارة معرض الصور الديناميكي -->
+                <!-- التبويب الثاني: إدارة معرض الصور، GIF، والفيديو -->
                 <div id="tab-panel-gallery" class="hidden space-y-5">
                     
                     <!-- اختيار شكل عرض الصور -->
                     <div class="p-4 rounded-2xl bg-blush-50/80 border border-blush-200 space-y-3">
                         <label class="block text-xs font-bold text-plum flex items-center gap-1.5">
                             <i class="fa-solid fa-table-cells-large text-blush-600"></i>
-                            <span>اختر شكل عرض الصور في الصفحة:</span>
+                            <span>اختر شكل عرض الصور والفيديوهات في الصفحة:</span>
                         </label>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="layout-selector-group">
                             <button type="button" data-layout="grid" class="layout-choice-btn p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1.5 transition-all cursor-pointer bg-blush-600 text-white border-blush-600">
@@ -581,34 +579,37 @@
                         </div>
                     </div>
 
-                    <!-- إضافة صورة جديدة (بالاسم/الرابط أو رفع مباشر من الجهاز) -->
+                    <!-- إضافة صورة / GIF / فيديو -->
                     <div class="p-4 rounded-2xl bg-white border border-blush-200 space-y-3">
                         <h5 class="text-xs font-bold text-plum flex items-center gap-1.5">
                             <i class="fa-solid fa-circle-plus text-blush-600"></i>
-                            <span>إضافة صورة جديدة للمعرض</span>
+                            <span>إضافة صورة أو GIF أو فيديو (MP4)</span>
                         </h5>
+                        <p class="text-[11px] text-plum/65 leading-relaxed">
+                            لإضافة <strong>GIF</strong> أو <strong>فيديو MP4</strong>، ارفع الملف في مستودع GitHub واكتب اسمه هنا (مثل: <code class="bg-blush-50 px-1.5 py-0.5 rounded text-blush-600 font-bold" dir="ltr">love.gif</code> أو <code class="bg-blush-50 px-1.5 py-0.5 rounded text-blush-600 font-bold" dir="ltr">clip.mp4</code>)، أو ارفع من جهازك مباشرةً.
+                        </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input type="text" id="new-photo-url" dir="ltr" placeholder="اسم الملف على GitHub (مثل: photo4.jpg) أو رابط" class="px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-xs text-left focus:outline-none focus:border-blush-500">
-                            <input type="text" id="new-photo-caption" placeholder="تعليق اختياري على الصورة (مثل: أجمل يوم)" class="px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-xs focus:outline-none focus:border-blush-500">
+                            <input type="text" id="new-photo-url" dir="ltr" placeholder="مثال: love.gif أو clip.mp4 أو photo4.jpg" class="px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-xs text-left focus:outline-none focus:border-blush-500">
+                            <input type="text" id="new-photo-caption" placeholder="تعليق اختياري (مثل: أجمل لحظة)" class="px-3 py-2 rounded-xl bg-blush-50/60 border border-blush-200 text-xs focus:outline-none focus:border-blush-500">
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="add-photo-url-btn" class="px-4 py-2 rounded-xl bg-blush-600 hover:bg-blush-500 text-white text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i>
-                                <span>إضافة الصورة</span>
+                                <span>إضافة للمعرض</span>
                             </button>
                             <label for="upload-gallery-files" class="px-4 py-2 rounded-xl bg-peach-100 hover:bg-peach-300/50 text-plum border border-peach-300 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5">
                                 <i class="fa-solid fa-upload text-gold-dark"></i>
-                                <span>أو اختر صور من جهازك (يُمكن تحديد أكثر من صورة)</span>
+                                <span>أو رفع صور / GIF / فيديو قصير من جهازك</span>
                             </label>
-                            <input type="file" id="upload-gallery-files" accept="image/*" multiple class="hidden">
+                            <input type="file" id="upload-gallery-files" accept="image/*,video/mp4,video/webm,video/quicktime" multiple class="hidden">
                         </div>
                         <p id="gallery-upload-status" class="hidden text-[11px] text-emerald-700 font-bold"></p>
                     </div>
 
-                    <!-- قائمة الصور الحالية مع أزرار الحذف والترتيب -->
+                    <!-- قائمة العناصر الحالية -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <h5 class="text-xs font-bold text-plum">الصور المعروضة حالياً في الموقع:</h5>
+                            <h5 class="text-xs font-bold text-plum">العناصر المعروضة حالياً في الموقع:</h5>
                             <span class="text-[11px] text-plum/60">أي إضافة أو حذف يُنشر فوراً للجميع</span>
                         </div>
                         <div id="admin-gallery-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
@@ -690,8 +691,8 @@
             const FIREBASE_DB_URL = "https://omar-habiba-default-rtdb.europe-west1.firebasedatabase.app";
 
             const STORAGE_KEYS = {
-                SETTINGS: 'omar_habiba_event_settings_v8',
-                WISHES: 'omar_habiba_rsvp_wishes_v8'
+                SETTINGS: 'omar_habiba_event_settings_v9',
+                WISHES: 'omar_habiba_rsvp_wishes_v9'
             };
 
             const DEFAULT_GALLERY_ITEMS = [
@@ -707,7 +708,7 @@
                 address: 'شارع النيل، بجوار فندق فورسيزونز',
                 mapsUrl: 'https://maps.google.com/?q=Cairo,Egypt',
                 photoUrl: 'couple.jpg',
-                galleryLayout: 'grid', // 'grid' | 'stack' | 'slider' | 'polaroid'
+                galleryLayout: 'grid',
                 gallery: [...DEFAULT_GALLERY_ITEMS],
                 audioUrl: 'song.mp3',
                 pin: '2026'
@@ -835,7 +836,31 @@
             }
 
             /* -----------------------------------------------------------------
-               عرض معرض الصور الديناميكي حسب العدد ونمط العرض المختار
+               التعرف التلقائي على نوع الوسائط (صورة / GIF / فيديو)
+            ----------------------------------------------------------------- */
+            function isVideoSource(url) {
+                if (!url) return false;
+                const cleanUrl = url.split('?')[0].toLowerCase();
+                return (
+                    cleanUrl.startsWith('data:video/') ||
+                    cleanUrl.endsWith('.mp4') ||
+                    cleanUrl.endsWith('.webm') ||
+                    cleanUrl.endsWith('.mov') ||
+                    cleanUrl.endsWith('.ogg')
+                );
+            }
+
+            function buildMediaTag(url, caption, extraClasses = '') {
+                const safeUrl = escapeHTML(url);
+                const safeAlt = escapeHTML(caption || 'ذكرى');
+                if (isVideoSource(url)) {
+                    return `<video src="${safeUrl}" autoplay loop muted playsinline class="${extraClasses}"></video>`;
+                }
+                return `<img src="${safeUrl}" alt="${safeAlt}" class="${extraClasses}">`;
+            }
+
+            /* -----------------------------------------------------------------
+               عرض معرض الصور، GIF، والفيديو الديناميكي
             ----------------------------------------------------------------- */
             function renderDynamicGallery() {
                 const sectionEl = document.getElementById('gallery-section');
@@ -851,7 +876,7 @@
                 }
                 sectionEl.classList.remove('hidden');
 
-                // 1. نمط: مربعات جنب بعض (يتكيف تلقائياً مع عدد الصور: 1، 2، 3، أو 4+)
+                // 1. نمط: مربعات جنب بعض
                 if (layout === 'grid') {
                     let gridColsClass = 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
                     if (items.length === 1) gridColsClass = 'grid-cols-1 max-w-sm';
@@ -862,23 +887,23 @@
                     container.innerHTML = items.map((item, idx) => `
                         <div class="group relative overflow-hidden rounded-[1.75rem] border-2 ${idx % 2 === 0 ? 'border-blush-200 hover:border-blush-400' : 'border-gold-light hover:border-gold-bright'} shadow-md bg-white hover:shadow-joy transition-all duration-500 transform hover:-translate-y-2">
                             <div class="aspect-[3/4] overflow-hidden bg-blush-50">
-                                <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.caption || 'ذكرى')}" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                                ${buildMediaTag(item.url, item.caption, 'w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105')}
                             </div>
                             ${item.caption ? `
-                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent p-3.5 text-white text-center">
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent p-3.5 text-white text-center pointer-events-none">
                                     <span class="font-amiri text-base sm:text-lg font-bold">${escapeHTML(item.caption)}</span>
                                 </div>
                             ` : ''}
                         </div>
                     `).join('');
                 }
-                // 2. نمط: صور تحت بعض (طولي)
+                // 2. نمط: تحت بعض (طولي)
                 else if (layout === 'stack') {
                     container.className = 'flex flex-col gap-7 max-w-xl mx-auto';
                     container.innerHTML = items.map((item, idx) => `
                         <div class="overflow-hidden rounded-[2rem] border-2 ${idx % 2 === 0 ? 'border-blush-200' : 'border-gold-light'} shadow-joy bg-white p-3">
                             <div class="overflow-hidden rounded-[1.5rem] bg-blush-50">
-                                <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.caption || 'ذكرى')}" class="w-full max-h-[540px] object-cover object-top">
+                                ${buildMediaTag(item.url, item.caption, 'w-full max-h-[540px] object-cover object-top')}
                             </div>
                             ${item.caption ? `
                                 <p class="font-amiri text-xl text-plum font-bold pt-3 pb-1">${escapeHTML(item.caption)}</p>
@@ -886,13 +911,13 @@
                         </div>
                     `).join('');
                 }
-                // 3. نمط: شريط سحب أفقي (Carousel / Slider)
+                // 3. نمط: شريط سحب أفقي
                 else if (layout === 'slider') {
                     container.className = 'gallery-slider flex gap-5 overflow-x-auto pb-4 px-2 snap-x snap-mandatory';
                     container.innerHTML = items.map((item, idx) => `
                         <div class="snap-center shrink-0 w-64 sm:w-72 relative overflow-hidden rounded-[1.75rem] border-2 ${idx % 2 === 0 ? 'border-blush-200' : 'border-gold-light'} shadow-md bg-white">
                             <div class="aspect-[3/4] overflow-hidden bg-blush-50">
-                                <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.caption || 'ذكرى')}" class="w-full h-full object-cover object-top">
+                                ${buildMediaTag(item.url, item.caption, 'w-full h-full object-cover object-top')}
                             </div>
                             ${item.caption ? `
                                 <div class="p-3 bg-white text-center">
@@ -910,7 +935,7 @@
                         return `
                             <div class="w-60 sm:w-64 bg-white p-3 pb-5 rounded-xl border border-blush-200 shadow-joy transform ${tilt} hover:scale-105 transition-all duration-300">
                                 <div class="aspect-[3/4] overflow-hidden rounded-lg bg-blush-50 mb-3">
-                                    <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.caption || 'ذكرى')}" class="w-full h-full object-cover object-top">
+                                    ${buildMediaTag(item.url, item.caption, 'w-full h-full object-cover object-top')}
                                 </div>
                                 <p class="font-amiri text-lg font-bold text-plum">${escapeHTML(item.caption || 'عمر & حبيبة')}</p>
                             </div>
@@ -920,14 +945,13 @@
             }
 
             /* -----------------------------------------------------------------
-               عرض وإدارة الصور داخل لوحة تحكم العروسين
+               عرض وإدارة العناصر داخل لوحة تحكم العروسين
             ----------------------------------------------------------------- */
             function renderAdminGalleryList() {
                 const items = Array.isArray(eventSettings.gallery) ? eventSettings.gallery : [];
                 const countBadge = document.getElementById('admin-gallery-count');
                 if (countBadge) countBadge.textContent = items.length;
 
-                // تحديث أزرار اختيار الشكل
                 document.querySelectorAll('.layout-choice-btn').forEach(btn => {
                     const isSelected = btn.getAttribute('data-layout') === (eventSettings.galleryLayout || 'grid');
                     btn.className = isSelected
@@ -939,29 +963,40 @@
                 if (!listEl) return;
 
                 if (items.length === 0) {
-                    listEl.innerHTML = `<p class="text-center text-xs text-plum/55 py-6 bg-white rounded-xl border border-blush-200">لا توجد صور في المعرض حالياً (القسم مخفي في الصفحة تلقائياً).</p>`;
+                    listEl.innerHTML = `<p class="text-center text-xs text-plum/55 py-6 bg-white rounded-xl border border-blush-200">لا توجد صور أو فيديوهات في المعرض حالياً.</p>`;
                     return;
                 }
 
-                listEl.innerHTML = items.map((item, index) => `
-                    <div class="bg-white border border-blush-200 rounded-xl p-2.5 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <img src="${escapeHTML(item.url)}" alt="صورة" class="w-12 h-14 rounded-lg object-cover object-top border border-blush-200 shrink-0 bg-blush-50">
-                            <div class="min-w-0">
-                                <p class="text-xs font-bold text-plum truncate">${escapeHTML(item.caption || `صورة رقم ${index + 1}`)}</p>
-                                <p class="text-[10px] text-plum/50 truncate" dir="ltr">${item.url.startsWith('data:image') ? 'صورة مرفوعة من الجهاز' : escapeHTML(item.url)}</p>
+                listEl.innerHTML = items.map((item, index) => {
+                    const isVid = isVideoSource(item.url);
+                    const isGif = item.url.toLowerCase().includes('.gif') || item.url.startsWith('data:image/gif');
+                    const badgeText = isVid ? 'فيديو MP4' : (isGif ? 'متحركة GIF' : 'صورة');
+                    const badgeStyle = (isVid || isGif) ? 'bg-blush-100 text-blush-600' : 'bg-peach-100 text-gold-dark';
+
+                    return `
+                        <div class="bg-white border border-blush-200 rounded-xl p-2.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-14 rounded-lg overflow-hidden border border-blush-200 shrink-0 bg-blush-50">
+                                    ${buildMediaTag(item.url, item.caption, 'w-full h-full object-cover object-top')}
+                                </div>
+                                <div class="min-w-0 space-y-0.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded font-bold ${badgeStyle}">${badgeText}</span>
+                                        <p class="text-xs font-bold text-plum truncate">${escapeHTML(item.caption || `عنصر رقم ${index + 1}`)}</p>
+                                    </div>
+                                    <p class="text-[10px] text-plum/50 truncate" dir="ltr">${item.url.startsWith('data:') ? 'ملف مرفوع من الجهاز' : escapeHTML(item.url)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${index > 0 ? `<button type="button" data-idx="${index}" class="move-up-photo-btn w-7 h-7 rounded-lg bg-blush-50 hover:bg-blush-200 text-plum flex items-center justify-center text-xs cursor-pointer" title="تقديم"><i class="fa-solid fa-arrow-up pointer-events-none"></i></button>` : ''}
+                                <button type="button" data-idx="${index}" class="delete-photo-btn w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer" title="حذف">
+                                    <i class="fa-solid fa-trash-can pointer-events-none"></i>
+                                </button>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            ${index > 0 ? `<button type="button" data-idx="${index}" class="move-up-photo-btn w-7 h-7 rounded-lg bg-blush-50 hover:bg-blush-200 text-plum flex items-center justify-center text-xs cursor-pointer" title="تقديم"><i class="fa-solid fa-arrow-up pointer-events-none"></i></button>` : ''}
-                            <button type="button" data-idx="${index}" class="delete-photo-btn w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer" title="حذف الصورة">
-                                <i class="fa-solid fa-trash-can pointer-events-none"></i>
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
 
-                // ربط أزرار الحذف والترتيب
                 document.querySelectorAll('.delete-photo-btn').forEach(btn => {
                     btn.addEventListener('click', async (e) => {
                         const idx = Number(e.currentTarget.getAttribute('data-idx'));
@@ -995,9 +1030,21 @@
                 }
             }
 
-            // ضغط الصور المرفوعة من الجهاز تلقائياً لتعمل بسلاسة في Firebase
-            function compressImageFile(file, maxWidth = 800, quality = 0.78) {
+            // معالجة الملفات المرفوعة (الحفاظ على حركة GIF والفيديو وضغط الصور الثابتة)
+            function processUploadedMediaFile(file) {
                 return new Promise((resolve) => {
+                    const isGif = file.type === 'image/gif' || file.name.toLowerCase().endsWith('.gif');
+                    const isVideo = file.type.startsWith('video/');
+
+                    // للصور المتحركة GIF والفيديو: نقرأها مباشرة للحفاظ على الحركة
+                    if (isGif || isVideo) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => resolve(e.target.result);
+                        reader.readAsDataURL(file);
+                        return;
+                    }
+
+                    // للصور الثابتة: ضغط ذكي لتسريع التحميل
                     const reader = new FileReader();
                     reader.onload = (e) => {
                         const img = new Image();
@@ -1005,15 +1052,15 @@
                             const canvas = document.createElement('canvas');
                             let w = img.width;
                             let h = img.height;
-                            if (w > maxWidth) {
-                                h = Math.round((h * maxWidth) / w);
-                                w = maxWidth;
+                            if (w > 750) {
+                                h = Math.round((h * 750) / w);
+                                w = 750;
                             }
                             canvas.width = w;
                             canvas.height = h;
                             const ctx = canvas.getContext('2d');
                             ctx.drawImage(img, 0, 0, w, h);
-                            resolve(canvas.toDataURL('image/jpeg', quality));
+                            resolve(canvas.toDataURL('image/jpeg', 0.78));
                         };
                         img.src = e.target.result;
                     };
@@ -1335,7 +1382,7 @@
             });
 
             /* -----------------------------------------------------------------
-               لوحة تحكم العروسين (3 تبويبات + أحداث معرض الصور)
+               لوحة تحكم العروسين
             ----------------------------------------------------------------- */
             const adminModal = document.getElementById('admin-modal');
             document.getElementById('open-admin-btn')?.addEventListener('click', () => {
@@ -1382,7 +1429,6 @@
             document.getElementById('tab-btn-gallery')?.addEventListener('click', () => activateAdminTab('gallery'));
             document.getElementById('tab-btn-guests')?.addEventListener('click', () => activateAdminTab('guests'));
 
-            // تغيير شكل عرض الصور
             document.querySelectorAll('.layout-choice-btn').forEach(btn => {
                 btn.addEventListener('click', async (e) => {
                     eventSettings.galleryLayout = e.currentTarget.getAttribute('data-layout');
@@ -1390,7 +1436,6 @@
                 });
             });
 
-            // إضافة صورة بالرابط أو اسم الملف
             document.getElementById('add-photo-url-btn')?.addEventListener('click', async () => {
                 const urlInput = document.getElementById('new-photo-url');
                 const capInput = document.getElementById('new-photo-caption');
@@ -1409,23 +1454,28 @@
                 await persistGalleryChanges();
             });
 
-            // رفع صور متعددة مباشرة من الجهاز
             document.getElementById('upload-gallery-files')?.addEventListener('change', async (e) => {
                 const files = Array.from(e.target.files || []);
                 if (files.length === 0) return;
 
                 const statusEl = document.getElementById('gallery-upload-status');
-                statusEl.textContent = `جاري تجهيز ورفع ${files.length} صورة...`;
+                statusEl.className = 'text-[11px] text-emerald-700 font-bold';
+                statusEl.textContent = `جاري تجهيز ورفع ${files.length} عنصر...`;
                 statusEl.classList.remove('hidden');
 
                 const baseCaption = document.getElementById('new-photo-caption').value.trim();
                 if (!Array.isArray(eventSettings.gallery)) eventSettings.gallery = [];
 
+                let skippedLarge = 0;
                 for (const file of files) {
-                    const compressedDataUrl = await compressImageFile(file, 750, 0.78);
+                    if (file.size > 6 * 1024 * 1024) {
+                        skippedLarge++;
+                        continue;
+                    }
+                    const mediaDataUrl = await processUploadedMediaFile(file);
                     eventSettings.gallery.push({
                         id: 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                        url: compressedDataUrl,
+                        url: mediaDataUrl,
                         caption: baseCaption || ''
                     });
                 }
@@ -1433,11 +1483,16 @@
                 document.getElementById('new-photo-caption').value = '';
                 e.target.value = '';
                 await persistGalleryChanges();
-                statusEl.textContent = `✓ تم إضافة ${files.length} صورة ونشرها للجميع بنجاح!`;
-                setTimeout(() => statusEl.classList.add('hidden'), 4000);
+
+                if (skippedLarge > 0) {
+                    statusEl.className = 'text-[11px] text-amber-700 font-bold';
+                    statusEl.textContent = `تم رفع الملفات المناسبة، وتخطي ${skippedLarge} ملف لأن حجمه أكبر من 6 ميجا (ارفع الملفات الكبيرة على GitHub واكتب اسمها في الخانة أعلاه).`;
+                } else {
+                    statusEl.textContent = `✓ تم إضافة ${files.length} عنصر ونشره للجميع بنجاح!`;
+                }
+                setTimeout(() => statusEl.classList.add('hidden'), 5000);
             });
 
-            // إعدادات الصوت
             const inputAudioFile = document.getElementById('input-audio-file');
             const audioFileStatus = document.getElementById('audio-file-status');
 
